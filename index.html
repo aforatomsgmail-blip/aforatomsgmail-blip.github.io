@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aforatoms Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Kanit:ital,wght@0,400;0,600;1,800;1,900&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className="js";addEventListener("error",()=>{document.documentElement.className=""})}</script>
+<style>
+/* VOICE a phantom-thief style game menu for a Roblox scripter: loud, slanted, three inks only
+   IDEA the page is a game pause menu: cut-paper letters, slashed bands, a tilted menu list
+   PICTURE hero = character art in a jagged cut-out beside the main menu, real halftone screens behind
+   COLOUR red #e60022, black, white. Nothing else.
+   TYPE Kanit 900 italic (Latin + Thai) for menu type, cut-out letters mix Anton, Abril Fatface, Rubik Mono One
+   LAYOUT slashed full-width bands that interlock, rows offset and tilted, no boxes with shadows */
+:root{color-scheme:dark;--red:#e60022;--k:#0a0a0a;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.55 Kanit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+main{overflow-x:clip}
+/* slashed joins: each band is a plain box, plus a small static triangle laid over the band above (no section-wide clip, so motion stays cheap) */
+.band{position:relative;padding:clamp(40px,6vw,84px) max(5vw,16px) calc(3vw + clamp(40px,6vw,84px))}
+.band::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:3vw;background:inherit;clip-path:polygon(0 0,100% 100%,0 100%)}
+.wrap{position:relative;max-width:1180px;margin-inline:auto}
+.red{background:var(--red)}.blk{background:var(--k)}.wht{background:var(--w);color:var(--k)}
+/* real halftone: soft dots + a grey ramp, pushed through contrast so dots grow and shrink */
+.hw{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;overflow:hidden}
+.ht{position:absolute;inset:-24px;background:linear-gradient(var(--a,160deg),#fff 22%,rgba(255,255,255,0) 58%,rgba(0,0,0,.5)),radial-gradient(closest-side,#000,#fff) 0 0/var(--s,14px) var(--s,14px);filter:contrast(60)}
+.hw.k{mix-blend-mode:screen}.hw.k .ht{filter:contrast(60) invert(1)}
+.hw.k::after,.hw.w::after{content:"";position:absolute;inset:0;background:var(--red)}
+.hw.k::after{mix-blend-mode:multiply}.hw.w::after{mix-blend-mode:screen}
+/* cut-paper letters */
+.rz{display:flex;flex-wrap:wrap;align-items:center;gap:.12em .34em;line-height:1;font-size:clamp(44px,8vw,104px);text-transform:uppercase}
+.rz i{font-style:normal;display:inline-block;padding:.04em .14em .06em;background:var(--w);color:var(--k);font-family:Anton,Kanit,sans-serif}
+.rz i:nth-child(3n+2){background:var(--k);color:var(--w)}
+.rz i:nth-child(4n+1){transform:rotate(-7deg)}.rz i:nth-child(4n+2){transform:rotate(4deg) translateY(.06em)}.rz i:nth-child(4n+3){transform:rotate(-2deg) translateY(-.05em)}.rz i:nth-child(4n){transform:rotate(8deg)}
+.rz i:nth-child(5n+2){font-family:"Abril Fatface",serif}.rz i:nth-child(5n+4){font-family:"Rubik Mono One",sans-serif;font-size:.82em}.rz i:nth-child(5n){font:italic 900 1em Kanit,sans-serif}
+.rz i:nth-child(7n+3){font-size:1.18em}
+.rz .wd{display:flex;align-items:center;gap:.05em;white-space:nowrap}
+.blk .rz i:nth-child(3n+2),.wht .rz i:nth-child(3n+1){background:var(--red);color:var(--w)}
+.wht .rz i:nth-child(3n){background:var(--k);color:var(--w)}
+.sub{display:inline-block;margin-top:14px;padding:6px 16px;background:var(--k);color:var(--w);font-weight:600;transform:skewX(-10deg) rotate(-1.5deg)}
+.blk .sub{background:var(--w);color:var(--k)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--k);color:var(--w);font:italic 900 18px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,scale .12s;border:0;cursor:pointer}
+.btn:hover{background:var(--red);color:var(--w);transform:skewX(-10deg) translateX(6px)}
+.red .btn:hover,.btn.inv:hover{background:var(--w);color:var(--k)}
+.btn.inv{background:var(--red)}.btn.lite{background:var(--w);color:var(--k)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--w);outline-offset:3px}.wht a:focus-visible,.wht button:focus-visible{outline-color:var(--red)}
+/* ---- motion (only under html.js, which is never set with reduced motion) ---- */
+.hc{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px)}
+.hw.cv{mix-blend-mode:normal}.hw.cv::after{display:none}
+.js .live .hc{animation:drift 5s linear infinite}
+.js .band:not(.live) *,.js .band:not(.live) *::before,.js .band:not(.live) *::after{animation-play-state:paused!important}
+@keyframes drift{to{translate:var(--s,14px) var(--s,14px)}}
+.js .rz i{opacity:0}
+.js .rz.in i{animation:stamp .42s cubic-bezier(.2,1.4,.3,1) calc(var(--i,0)*45ms) both,boil 3.4s ease-in-out calc(var(--i,0)*-410ms) infinite}
+@keyframes stamp{from{opacity:0;scale:2.4}60%{opacity:1}to{opacity:1;scale:1}}
+@keyframes boil{0%,100%{rotate:-1.7deg;translate:0 1px}50%{rotate:1.7deg;translate:0 -3px}}
+.js .rv{opacity:0;translate:-70px 0;transition:opacity .4s ease-out var(--d,0s),translate .7s cubic-bezier(.16,1.2,.3,1) var(--d,0s),rotate .7s cubic-bezier(.16,1.2,.3,1) var(--d,0s),transform .28s cubic-bezier(.2,.8,.2,1)}
+.js .rv.r{translate:70px 0}
+.js .rv.dn{translate:0 -60px;rotate:-9deg}
+.js .rv.in{opacity:1;translate:0 0;rotate:0deg}
+.js .wp{clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1) var(--d,.15s)}
+.js .wp.in{clip-path:inset(0 0 0 0)}
+.js .logo b{animation:boil 3.4s ease-in-out infinite}
+/* slow device (measured in script): keep reveals and hovers, stop the always-on loops */
+.lite .hc{animation:none!important}
+.lite .rz.in i,.lite .cut{animation-play-state:running,paused!important}
+.lite .cut::before,.lite .cut::after,.lite .vid::before,.lite .burst,.lite .logo b,.lite .hm a::before{animation-play-state:paused!important}
+.btn:active{scale:.94}
+.wipe{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;visibility:hidden}
+.wipe i{position:absolute;inset:-10% -60%;background:var(--k);border-right:44px solid var(--red);border-left:44px solid var(--w);transform:skewX(-14deg);translate:-115% 0}
+.wipe.go{visibility:visible}
+.wipe.go i{animation:wipe .72s cubic-bezier(.65,0,.35,1) both}
+@keyframes wipe{0%{translate:-115% 0}42%,58%{translate:0 0}100%{translate:115% 0}}
+.hud{position:fixed;right:14px;bottom:12px;z-index:40;display:flex;gap:6px;transform:skewX(-10deg)}
+.hud button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--w);background:var(--k);color:#a6a6a6;font:italic 900 14px Kanit,sans-serif;cursor:pointer;text-decoration:line-through;transition:background .2s,color .2s}
+.hud button[aria-pressed=true]{background:var(--red);color:var(--w);text-decoration:none}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:3px;height:100%;background:currentColor;transform-origin:bottom;scale:1 .25}
+[aria-pressed=true] .eq i{animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.35s}
+@keyframes eq{to{scale:1 1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wipe" id="wipe" aria-hidden="true"><i></i></div>
+<div class="hud" role="group" aria-label="Sound"><button type="button" id="bgm" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>BGM</button><button type="button" id="sfx" aria-pressed="true">SFX</button></div>
+<style>
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px 18px;padding:8px max(5vw,16px);background:var(--k);border-bottom:4px solid var(--red)}
+.logo{font:italic 900 24px Kanit,sans-serif;text-decoration:none;text-transform:uppercase;margin-right:auto;letter-spacing:-.01em}
+.logo b{background:var(--red);padding:0 8px;display:inline-block;transform:skewX(-10deg) rotate(-3deg);margin-right:2px}
+.keys{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.keys a{display:block;padding:9px 12px;font:italic 800 16px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg)}
+.keys a:hover{background:var(--w);color:var(--k)}
+.keys a.cur{background:var(--red);color:var(--w)}
+.lang{display:flex;transform:skewX(-10deg)}
+.lang button{min-width:46px;min-height:40px;border:0;background:#262626;color:var(--w);font:italic 900 15px Kanit,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--red)}
+@media(max-width:760px){.keys{display:none}}
+</style>
+<nav aria-label="Main">
+  <a class="logo" href="#top"><b>A</b>foratoms</a>
+  <ul class="keys">
+    <li><a href="#games" data-t="nGames"></a></li><li><a href="#work" data-t="nWork"></a></li><li><a href="#shop" data-t="nShop"></a></li><li><a href="#rules" data-t="nRules"></a></li><li><a href="#contact" data-t="nContact"></a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="th">TH</button></div>
+</nav>
+
+<main>
+<style>
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:calc(3vw + clamp(70px,7vw,100px));overflow:hidden}
+.hero::before{display:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,84px)}
+.tag{display:inline-block;margin:22px 0 4px;padding:8px 18px;background:var(--k);font:italic 800 clamp(15px,1.9vw,20px) Kanit,sans-serif;text-transform:uppercase;transform:skewX(-10deg) rotate(-2deg)}
+.hm{list-style:none;margin:22px 0 0;padding:0;display:grid;justify-items:start}
+.hm a{position:relative;display:flex;align-items:baseline;gap:12px;padding:0 22px 2px 14px;font:italic 900 clamp(34px,5.2vw,62px)/1.08 Kanit,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--w);transition:transform .28s cubic-bezier(.2,.8,.2,1),color .2s}
+.hm a::before{content:"";position:absolute;inset:6% -4px;background:var(--k);clip-path:polygon(0 12%,100% 0,96% 100%,3% 88%);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hm a>*{position:relative}
+.hm a:hover,.hm a:focus-visible{color:var(--w);transform:translateX(14px)}
+.hm a:hover::before,.hm a:focus-visible::before{transform:scaleX(1)}
+.hm li:nth-child(1){transform:rotate(-5deg)}.hm li:nth-child(2){transform:rotate(-2deg);margin-left:5%}.hm li:nth-child(3){transform:rotate(-6deg);margin-left:1%}.hm li:nth-child(4){transform:rotate(-1deg);margin-left:9%}.hm li:nth-child(5){transform:rotate(-4deg);margin-left:3%}
+.hm li:nth-child(5){margin-top:10px}.hm li:nth-child(5) a::before{transform:scaleX(1)}
+.hm small{font:600 15px Kanit,sans-serif;text-transform:none;font-style:normal}
+html[lang=en] .hm small{display:none}
+.cut{position:relative;transform:rotate(3deg);margin:10px 4% 30px 0}
+.cut::before{content:"";position:absolute;inset:-16px -18px -20px -14px;background:var(--w);clip-path:polygon(4% 0,97% 3%,100% 52%,94% 100%,40% 96%,2% 100%,0 44%)}
+.cut::after{content:"";position:absolute;inset:-34px -40px auto auto;width:42%;aspect-ratio:1;background:var(--k);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);z-index:-1;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.cut img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;clip-path:polygon(3% 2%,96% 0,100% 50%,95% 98%,42% 100%,0 96%,2% 46%)}
+.js .cut{animation:slam .7s cubic-bezier(.16,1.2,.3,1) .15s both,sway 6s ease-in-out .9s infinite}
+@keyframes slam{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+@keyframes sway{50%{rotate:-1.6deg}}
+.js .cut::before{animation:breath 5s ease-in-out infinite}
+@keyframes breath{50%{rotate:-1.5deg;scale:1.025}}
+.js .hm li:nth-child(5) a::before{animation:hirep 2.2s ease-in-out infinite}
+@keyframes hirep{50%{scale:1.05 1.14;rotate:-1deg}}
+.mq{position:absolute;left:-3%;right:-3%;bottom:calc(1.5vw + 2px);height:34px;background:var(--w);color:var(--k);overflow:hidden;rotate:1.72deg;display:flex;align-items:center;font:italic 900 17px Kanit,sans-serif;text-transform:uppercase;white-space:nowrap}
+.mq div{display:flex;flex:none;animation:mq 26s linear infinite}
+.mq span{padding-left:22px}.mq span::after{content:"\2605";margin-left:22px;color:var(--red)}
+@keyframes mq{to{translate:-50% 0}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cut{max-width:440px;margin:0 auto 34px;order:-1}}
+</style>
+<section class="band red hero" id="top">
+  <div class="hw"><div class="ht" style="--a:115deg;--s:16px"></div></div>
+  <div class="wrap">
+    <div>
+      <h1 class="rz" data-rz="Aforatoms">Aforatoms</h1>
+      <p class="tag wp">Roblox Scripting / UX UI / Programming</p>
+      <ul class="hm">
+        <li class="rv" style="--d:300ms"><a href="#games"><span>Games</span><small data-t="nGames"></small></a></li>
+        <li class="rv" style="--d:380ms"><a href="#work"><span>Work</span><small data-t="nWork"></small></a></li>
+        <li class="rv" style="--d:460ms"><a href="#shop"><span>Services</span><small data-t="nShop"></small></a></li>
+        <li class="rv" style="--d:540ms"><a href="#rules"><span>Rules</span><small data-t="nRules"></small></a></li>
+        <li class="rv" style="--d:620ms"><a href="#contact"><span>Hire me</span><small data-t="hire"></small></a></li>
+      </ul>
+    </div>
+    <figure class="cut" style="margin-block:0"><img src="hero.jpg" alt="Aforatoms character art: a red-haired clown girl in a crown hat framing the view with her hands" fetchpriority="high"></figure>
+  </div>
+  <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+</section>
+
+<style>
+.gh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:44px 0 54px}
+.vid{position:relative;transform:rotate(-2deg)}
+.vid::before{content:"";position:absolute;inset:-12px -14px -14px -12px;background:var(--red);clip-path:polygon(0 4%,98% 0,100% 94%,3% 100%)}
+.vid video{position:relative;display:block;width:100%;aspect-ratio:1536/752;object-fit:cover;background:#000;clip-path:polygon(1% 3%,99% 0,98% 97%,0 100%)}
+.burst{position:absolute;left:-26px;top:-34px;width:128px;aspect-ratio:1;display:grid;place-items:center;background:var(--w);color:var(--k);font:italic 900 15px Kanit,sans-serif;transform:rotate(-12deg);clip-path:polygon(50% 0,60% 14%,76% 6%,78% 23%,95% 24%,88% 40%,100% 50%,88% 60%,95% 76%,78% 77%,76% 94%,60% 86%,50% 100%,40% 86%,24% 94%,22% 77%,5% 76%,12% 60%,0 50%,12% 40%,5% 24%,22% 23%,24% 6%,40% 14%)}
+.gh h3{font:italic 900 clamp(34px,5vw,60px)/1 Kanit,sans-serif;text-transform:uppercase;transform:rotate(-3deg);transform-origin:left}
+.gh h3 span{background:var(--red);padding:0 10px}
+.gh p{margin:18px 0 20px;color:#d9d9d9;max-width:44ch}
+.js .vid::before{animation:breath 4.2s ease-in-out infinite}
+.js .burst{animation:pop 1.8s ease-in-out infinite}
+@keyframes pop{50%{rotate:10deg;scale:1.1}}
+.rows{display:grid;gap:18px}
+.row{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:14px 26px 14px 16px;background:var(--w);color:var(--k);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);transition:transform .18s}
+.row:nth-child(odd){transform:rotate(-1deg)}.row:nth-child(even){transform:rotate(.7deg);margin-left:clamp(0px,5vw,64px)}
+.row:nth-child(3n){background:var(--red);color:var(--w)}
+.row:hover{transform:translateX(12px) rotate(0)}
+.ico{width:92px;aspect-ratio:1;background:var(--k);overflow:hidden;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.ico img,.ico svg{display:block;width:100%;height:100%;object-fit:cover}
+.role{font:italic 900 13px Kanit,sans-serif;background:var(--k);color:var(--w);padding:1px 10px;display:inline-block;transform:skewX(-10deg)}
+.row h3{font:italic 900 clamp(24px,3.2vw,36px)/1.05 Kanit,sans-serif;text-transform:uppercase}
+.row .by{font-size:14px;opacity:.75}
+.num{text-align:right;line-height:1;padding-right:6px}
+.num b{display:block;font:italic 900 clamp(34px,5vw,60px)/.95 Kanit,sans-serif;color:var(--red)}
+.row:nth-child(3n) .num b{color:var(--k)}
+.num span{font:600 13px Kanit,sans-serif;text-transform:uppercase}
+.acts{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.acts .btn{min-height:40px;font-size:15px;padding:0 16px}
+.row:nth-child(3n) .btn:hover{background:var(--w);color:var(--k)}
+.cred{font-size:13px}.cred a{font-weight:600}
+@media(max-width:820px){.gh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.row{grid-template-columns:64px minmax(0,1fr);padding-right:30px}.ico{width:64px}.num{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.acts{grid-column:1/-1}.burst{left:-8px;width:104px}}
+</style>
+<section class="band blk" id="games">
+  <div class="hw k"><div class="ht" style="--a:180deg;--s:18px"></div></div>
+  <div class="wrap">
+    <h2 class="rz" data-rz="Games">Games</h2>
+    <p class="sub wp" data-t="gamesP"></p>
+    <div class="gh">
+      <div class="vid rv"><video id="ghv" src="menu.mp4" poster="menu.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Grand Horizon main menu"></video><span class="burst">UPCOMING</span></div>
+      <div class="rv r" style="--d:.12s"><h3><span>Grand</span> Horizon</h3><p data-t="ghP"></p><a class="btn inv" href="https://discord.gg/G3QcVVxk4d" target="_blank" rel="noopener" data-t="joinDiscord"></a></div>
+    </div>
+    <div class="rows" id="glist"></div>
+  </div>
+</section>
+
+<style>
+#work{text-align:center}
+#work .rz{justify-content:center;font-size:clamp(44px,9vw,128px);padding-block:20px}
+#contact .rz{font-size:clamp(40px,6.2vw,86px)}
+</style>
+<section class="band wht" id="work">
+  <div class="hw w"><div class="ht" style="--a:300deg;--s:20px"></div></div>
+  <div class="wrap">
+    <p class="sub wp" style="margin:0 0 10px" data-t="workH"></p>
+    <h2 class="rz" data-rz="Coming Soon">Coming Soon</h2>
+    <p class="sub wp" data-t="soonP"></p>
+  </div>
+</section>
+
+<style>
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;margin-top:44px}
+.item{position:relative;background:var(--k);padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.item:nth-child(1){clip-path:polygon(0 3%,100% 0,96% 100%,4% 96%);transform:rotate(-2deg)}
+.item:nth-child(2){clip-path:polygon(3% 0,97% 4%,100% 97%,0 100%);transform:rotate(1.5deg) translateY(18px);background:var(--w);color:var(--k)}
+.item:nth-child(3){clip-path:polygon(0 0,100% 5%,97% 95%,2% 100%);transform:rotate(-1deg)}
+.item:nth-child(4){clip-path:polygon(4% 4%,100% 0,98% 100%,0 95%);transform:rotate(2.5deg) translateY(14px);background:var(--w);color:var(--k)}
+.item h3{font:italic 900 26px/1.05 Kanit,sans-serif;text-transform:uppercase}
+.item ul{margin:0;padding:0;list-style:none;flex:1}
+.item li{padding:4px 0 4px 18px;position:relative}
+.item li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:4px;background:var(--red);transform:skewX(-20deg)}
+.price{font:italic 900 40px/1 Kanit,sans-serif;color:var(--red)}
+.price small{font:600 14px Kanit,sans-serif;color:inherit;opacity:.9}
+.item .btn{align-self:flex-start;background:var(--red)}
+.item:nth-child(even) .btn{background:var(--k)}
+.item .btn:hover{background:var(--w);color:var(--k)}.item:nth-child(even) .btn:hover{background:var(--red);color:var(--w)}
+.note{margin-top:34px;font-size:14px}
+@media(max-width:980px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shop{grid-template-columns:minmax(0,1fr)}.item:nth-child(n){transform:rotate(-1deg)}.item:nth-child(even){transform:rotate(1deg)}}
+</style>
+<section class="band red" id="shop">
+  <div class="hw"><div class="ht" style="--a:140deg;--s:15px"></div></div>
+  <div class="wrap">
+    <h2 class="rz" data-rz="Services">Services</h2>
+    <p class="sub wp" data-t="shopP"></p>
+    <div class="shop" id="shopList"></div>
+    <p class="sub wp" style="margin-top:40px;font-size:14px" data-t="shopNote"></p>
+  </div>
+</section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(20px,5vw,70px);margin-top:40px}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center;padding:14px 0;position:relative}
+.rule::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--red);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1) calc(var(--d,0s) + .2s)}
+.js .rule:not(.in)::after{transform:scaleX(0)}
+.rule:nth-child(odd){transform:rotate(-1.2deg)}.rule:nth-child(even){transform:rotate(.8deg)}
+.rule em{grid-row:span 2;font:italic 900 64px/.9 Kanit,sans-serif;color:var(--red)}
+.rule b{font:italic 900 22px/1.15 Kanit,sans-serif;text-transform:uppercase}
+.rule span{color:#d0d0d0}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+#rules .hw{bottom:auto;height:calc(3vw + 300px)}
+@media(max-width:820px){#contact .hw{bottom:auto;height:260px}}
+</style>
+<section class="band blk" id="rules">
+  <div class="hw k"><div class="ht" style="--a:65deg;--s:18px"></div></div>
+  <div class="wrap">
+    <h2 class="rz" data-rz="Rules">Rules</h2>
+    <p class="sub wp" data-t="rulesP"></p>
+    <div class="rules" id="ruleList"></div>
+  </div>
+</section>
+
+<style>
+#contact{padding-bottom:clamp(50px,7vw,90px)}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:center}
+.ct p.say{margin-top:22px;background:var(--w);padding:6px 10px;font-weight:600;max-width:42ch;font-size:17px}
+.ways{display:grid;gap:14px}
+.way{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--k);color:var(--w);padding:10px 12px 10px 20px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.way:nth-child(2){margin-left:6%;background:var(--red)}.way:nth-child(3){margin-left:2%}
+.way .lbl{font:italic 900 18px Kanit,sans-serif;text-transform:uppercase}
+.way .val{font-weight:600;overflow-wrap:anywhere}
+.way .btn{min-height:44px;background:var(--w);color:var(--k);margin-right:10px}
+.way .btn:hover{background:var(--red);color:var(--w)}.way:nth-child(2) .btn:hover{background:var(--k)}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}.way:nth-child(n){margin-left:0}}
+@media(max-width:440px){.way{grid-template-columns:minmax(0,1fr) auto}.way .lbl{grid-column:1/-1}}
+footer{background:var(--k);padding:18px max(5vw,16px) 74px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:italic 800 14px Kanit,sans-serif;text-transform:uppercase;border-top:4px solid var(--red)}
+</style>
+<section class="band wht" id="contact">
+  <div class="hw w"><div class="ht" style="--a:30deg;--s:16px"></div></div>
+  <div class="wrap ct">
+    <div><h2 class="rz" data-rz="Contact">Contact</h2><p class="say" data-t="contactP"></p></div>
+    <div class="ways" id="ways"></div>
+  </div>
+</section>
+</main>
+<footer><span>© Aforatoms</span><span>Roblox Scripting / UX UI / Programming</span></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== halftone: drawn once per size on a canvas, so drifting it is free ===== */
+const hts=[...document.querySelectorAll('.hw')].map(hw=>{const d=hw.querySelector('.ht'),cv=document.createElement('canvas');cv.className='hc';const a=parseFloat(d.style.getPropertyValue('--a'))||160,s=parseFloat(d.style.getPropertyValue('--s'))||14;cv.style.setProperty('--s',s+'px');d.replaceWith(cv);hw.classList.add('cv');return {hw,cv,a,s,col:hw.classList.contains('k')||hw.classList.contains('w')?'#e60022':'#0a0a0a'};});
+const drawHT=h=>{
+  const W=h.hw.clientWidth+48,H=h.hw.clientHeight+48,s=h.s;if(W<=48||H<=48)return;
+  const d=Math.min(devicePixelRatio||1,1.5),g=h.cv.getContext('2d');
+  h.cv.width=Math.round(W*d);h.cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);g.fillStyle=h.col;
+  const r=h.a*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),L=Math.abs(W*dx)+Math.abs(H*dy);
+  g.beginPath();
+  for(let y=s/2;y<H+s;y+=s)for(let x=s/2;x<W+s;x+=s){
+    const t=((x-W/2)*dx+(y-H/2)*dy)/L+.5;if(t<=.22)continue;
+    const rad=Math.min(1,(t-.22)/.78)*s*.46;if(rad<.4)continue;
+    g.moveTo(x+rad,y);g.arc(x,y,rad,0,6.2832);
+  }
+  g.fill();
+};
+const hro=new ResizeObserver(es=>es.forEach(e=>{const h=hts.find(x=>x.hw===e.target);if(h)drawHT(h);}));
+hts.forEach(h=>hro.observe(h.hw));
+
+document.querySelectorAll('[data-rz]').forEach(el=>{const s=el.dataset.rz;let n=0;el.setAttribute('aria-label',s);el.innerHTML=s.split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<i style="--i:${n++}">${esc(c)}</i>`).join('')}</span>`).join('');});
+
+/* ===== text (EN / TH) ===== */
+const T={
+ en:{nGames:'Games',gamesH:'Games',gamesP:'Roblox games I own or helped build.',ghP:'My next game, a pirate adventure in development. This clip shows its main menu and private server UI. Join the Discord for updates.',joinDiscord:'Join Discord',play:'Play on Roblox',visits:'Visits',watch:'Showcase',vidBy:'Video credit:',by:'by',nWork:'Work',nShop:'Services',nRules:'Rules',nContact:'Contact',hire:'Hire me',see:'See work',statNote:'Stats are just for fun.',
+  workH:'Featured Work',soonP:'New showcase in progress',workP:'Systems I built end to end, server and client. Tap a panel for details.',workNote:'Panels with drawn art are placeholders. Swap in real screenshots or videos later.',dlgNote:'A demo video goes in the picture above once the link is ready.',
+  shopH:'Services & Starting Prices',shopP:'Final price depends on scope. We agree on it before any work starts.',shopNote:'Sample prices, adjust as needed.',from:'from',buy:'Hire',
+  rulesH:'How I Work',rulesP:'Clear terms from day one, so both sides stay happy.',
+  contactP:'Tell me what you need, your budget and your deadline. I will send back a scope and a quote before we start.',copy:'Copy',copied:'Copied',nocopy:'Copy failed',open:'Open',contactNote:'Sample contacts, replace with real ones.',
+  all:'All',view:'View',stats:['Luau Scripting','Server / Anti-cheat','UI / UX','Delivery Speed']},
+ th:{nGames:'เกม',gamesH:'เกมที่ทำ',gamesP:'เกมบน Roblox ที่เป็นเจ้าของ และที่เคยร่วมพัฒนา',ghP:'เกมใหม่ที่กำลังทำ แนวผจญภัยโจรสลัด คลิปนี้คือหน้าเมนูหลักและ UI เซิร์ฟส่วนตัว เข้า Discord เพื่อติดตามข่าว',joinDiscord:'เข้า Discord',play:'เล่นบน Roblox',visits:'ครั้งที่เข้าเล่น',watch:'ดูคลิป',vidBy:'เครดิตคลิป:',by:'โดย',nWork:'ผลงาน',nShop:'บริการ',nRules:'กติกา',nContact:'ติดต่อ',hire:'จ้างงาน',see:'ดูผลงาน',statNote:'ค่าสเตตัสเป็นลูกเล่นตัวอย่าง ปรับได้',
+  workH:'ผลงานเด่น',soonP:'กำลังเตรียมผลงานใหม่',workP:'ระบบที่เขียนเองทั้งฝั่ง server และ client กดที่ช่องเพื่อดูรายละเอียดงาน',workNote:'ช่องที่เป็นภาพวาดคือตัวอย่าง เปลี่ยนเป็นรูปหรือคลิปจริงได้ทีหลัง',dlgNote:'คลิปสาธิตจะใส่ตรงรูปด้านบนเมื่อมีลิงก์จริง',
+  shopH:'บริการ + ราคาเริ่มต้น',shopP:'ราคาสุดท้ายขึ้นกับขอบเขตงาน คุยรายละเอียดก่อนเริ่มเสมอ',shopNote:'ราคาเป็นตัวอย่าง ปรับตามจริงได้',from:'เริ่ม',buy:'จ้าง',
+  rulesH:'กติการับงาน',rulesP:'ตกลงกันชัดตั้งแต่ต้น สบายใจทั้งสองฝ่าย',
+  contactP:'ทักมาบอกว่าอยากได้ระบบอะไร งบเท่าไหร่ และอยากได้วันไหน แล้วจะสรุปขอบเขตกับราคาให้ก่อนเริ่มงาน',copy:'คัดลอก',copied:'คัดลอกแล้ว',nocopy:'คัดลอกไม่ได้',open:'เปิด',contactNote:'ช่องทางติดต่อเป็นตัวอย่าง เปลี่ยนเป็นของจริงได้',
+  all:'ทั้งหมด',view:'ดูงาน',stats:['Luau Scripting','Server / Anti-cheat','UI / UX','ความเร็วงาน']}
+};
+let lang='en';
+try{const v=localStorage.getItem('afo-lang');if(v==='en'||v==='th')lang=v;else if((navigator.language||'').startsWith('th'))lang='th';}catch(e){if((navigator.language||'').startsWith('th'))lang='th';}
+
+if(reduce){const v=document.getElementById('ghv');v.removeAttribute('autoplay');v.pause();v.controls=true;}
+
+/* ===== data ===== */
+const icon=p=>`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">${p}</svg>`;
+const shop=[
+  {ic:icon('<path d="M8 12 L2 20 L8 28 M32 12 L38 20 L32 28 M24 8 L16 32" stroke="#fff" stroke-width="4" fill="none"/>'),thb:'500',usd:'15',en:{t:'Roblox Script',li:['Shop / Inventory','Quests / Dailies','DataStore saving']},th:{t:'Roblox Script',li:['Shop / Inventory','Quest / Daily','DataStore เซฟข้อมูล']}},
+  {ic:icon('<path d="M6 34 L30 10 M30 4 L36 10 M34 34 L10 10 M4 10 L10 4" stroke="#fff" stroke-width="4"/>'),thb:'1,500',usd:'45',en:{t:'Combat Systems',li:['Server-checked hitboxes','Turn-based or melee','Basic anti-cheat']},th:{t:'ระบบต่อสู้',li:['Hitbox ตรวจที่ server','Turn-based / Melee','กันโกงพื้นฐาน']}},
+  {ic:icon('<rect x="5" y="7" width="30" height="26" fill="none" stroke="#fff" stroke-width="4"/><path d="M5 15 H35" stroke="#fff" stroke-width="4"/>'),thb:'800',usd:'25',en:{t:'UX / UI',li:['HUD, menus, shops','Mobile ready','UI animation']},th:{t:'UX / UI',li:['HUD, เมนู, ร้านค้า','รองรับมือถือ','แอนิเมชัน UI']}},
+  {ic:icon('<path d="M6 10 H34 V30 H6Z M10 18 L15 22 L10 26 M18 27 H26" stroke="#fff" stroke-width="3.5" fill="none"/>'),thb:'500',usd:'15',en:{t:'General Programming',li:['Scripts / automation','Discord bots','Small tools']},th:{t:'Programming ทั่วไป',li:['Script / Automation','Discord Bot','เครื่องมือเล็ก ๆ']}}
+];
+const rules={
+  en:[['Deposit first','Work starts once the agreed deposit is in.'],['Progress videos','You get a video at every milestone.'],['Files on full payment','The .rbxl and all source code ship when paid in full.'],['7-day bug fixes','Free fixes for bugs from my own code after delivery.'],['Extras cost extra','Features outside the agreed scope are quoted separately.'],['Installments OK','Pay per milestone. No payment, work pauses.']],
+  th:[['มัดจำก่อนเริ่ม','เริ่มงานหลังได้รับมัดจำตามที่ตกลงกัน'],['ส่งคลิปทุกช่วง','ระหว่างทำส่งคลิปความคืบหน้าให้ดูทุกช่วงงาน'],['ส่งไฟล์เมื่อจ่ายครบ','ไฟล์ .rbxl และโค้ดทั้งหมดส่งเมื่อชำระครบ'],['แก้บั๊กฟรี 7 วัน','เฉพาะบั๊กที่เกิดจากโค้ดของเรา หลังส่งงาน'],['งานเพิ่มคิดแยก','ฟีเจอร์นอกขอบเขตที่ตกลงไว้ คิดราคาเพิ่ม'],['ทยอยจ่ายได้','แบ่งงวดตามช่วงงาน งวดไม่มา งานพักไว้ก่อน']]
+};
+const ways=[{l:'Discord',v:'aforatom',copy:true},{l:'Facebook',v:'Aforatoms',href:'https://www.facebook.com/profile.php?id=61594278508450'},{l:'Roblox',v:'Atom',href:'https://www.roblox.com/users/9690812077/profile'}];
+const games=[
+  {n:'Cheap Sea',visits:61334,role:'owner',by:'Cheap Product Studios',url:'https://www.roblox.com/games/127803022606876/Cheap-Sea',cv:`<img src="cheapsea.jpg" alt="Cheap Sea icon">`,en:'One Piece style sea adventure. Collect swords and fighting specs.',th:'ผจญภัยทะเลแนว One Piece สะสมดาบและสไตล์ต่อสู้',yt:{v:'https://www.youtube.com/watch?v=D_Q_IsghFe4',ch:'Yahiko Doidao',cu:'https://www.youtube.com/@yahikodoidao999'}},
+  {n:'Any Piece',visits:97186,role:'owner',by:'Fxeis Studio',url:'https://www.roblox.com/games/123051791311686/Any-Piece',cv:`<img src="anypiece.jpg" alt="Any Piece icon">`,en:'One Piece inspired action for PC and mobile. Farm levels to unlock new weapons.',th:'แนว One Piece เล่นได้ทั้ง PC และมือถือ ฟาร์มเลเวลเพื่อปลดอาวุธใหม่',yt:{v:'https://www.youtube.com/watch?v=o5s9e1ofbzw',ch:'Yahiko Doidao',cu:'https://www.youtube.com/@yahikodoidao999'}},
+  {n:'Atom Piece',visits:97975,role:'owner',by:'Physics Coperation',url:'https://www.roblox.com/games/138576003566640/Atom-piece',cv:`<img src="atom.jpg" alt="Atom Piece icon">`,en:'Meme One Piece game with a trade system. Explore every island on PC or mobile.',th:'เกมแนว One Piece สายมีม มีระบบเทรด สำรวจทุกเกาะ เล่นได้ทั้ง PC และมือถือ',yt:{v:'https://www.youtube.com/watch?v=w2mOWfGoRpk',ch:'MK',cu:'https://www.youtube.com/@mk._here'}},
+  {n:'Potential Piece',visits:732372,role:'contrib',by:'A Potential Group',url:'https://www.roblox.com/games/82121248818094/Potential-Piece',cv:`<img src="potential.jpg" alt="Potential Piece icon">`,en:'One Piece style game with devil fruits and a level cap of 400.',th:'เกมแนว One Piece มีผลปีศาจ เลเวลตันที่ 400',yt:{v:'https://www.youtube.com/watch?v=OTHg_wKCXo4',ch:'jrney',cu:'https://www.youtube.com/@jrn3y'}}
+];
+
+
+/* ===== render ===== */
+const $=id=>document.getElementById(id);
+
+/* ===== motion ===== */
+const mqw=['Fast work','Clean systems','No scams','Server authoritative','Mobile ready','Progress videos'].map(w=>`<span>${w}</span>`).join('');
+$('mq').innerHTML=mqw+mqw+mqw+mqw;
+const count=b=>{const v=+b.dataset.v,t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/900),q=1-(1-p)**3;b.textContent=(v*q/1000).toFixed(1)+'K';if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rio.unobserve(e.target);e.target.classList.add('in');const b=e.target.querySelector('[data-v]');if(b&&!reduce)count(b);}),{rootMargin:'0px 0px -6% 0px'});
+const watch=()=>document.querySelectorAll('.rv:not(.in),.wp:not(.in),.rz:not(.in)').forEach(el=>rio.observe(el));
+const secs=[...document.querySelectorAll('main section')],navA=[...document.querySelectorAll('.keys a')];
+const lio=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('live',e.isIntersecting);if(e.target.id==='games'&&!reduce){const v=$('ghv');if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}}));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>{lio.observe(x);cio.observe(x);});
+if(!reduce)setTimeout(()=>{if(document.hidden)return;const a=[];let l=0;const f=t=>{if(l)a.push(t-l);l=t;if(a.length<45)requestAnimationFrame(f);else{a.sort((x,y)=>x-y);if(a[22]>26)document.documentElement.classList.add('lite');}};requestAnimationFrame(f);},2500);
+const wipe=$('wipe');
+wipe.addEventListener('animationend',()=>wipe.classList.remove('go'));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||reduce)return;const h=a.getAttribute('href'),el=document.querySelector(h);if(!el)return;e.preventDefault();wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(()=>{el.scrollIntoView({behavior:'instant',block:'start'});try{history.replaceState(null,'',h);}catch(err){}},350);});
+if(!reduce&&matchMedia('(hover:hover)').matches){const hero=$('top'),cut=hero.querySelector('.cut');let tx=0,ty=0,x=0,y=0,raf=0;const tick=()=>{x+=(tx-x)*.09;y+=(ty-y)*.09;cut.style.translate=x.toFixed(2)+'px '+y.toFixed(2)+'px';raf=Math.abs(tx-x)+Math.abs(ty-y)>.05?requestAnimationFrame(tick):0;};const go=()=>{if(!raf)raf=requestAnimationFrame(tick);};hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-28;ty=((e.clientY-r.top)/r.height-.5)*-18;go();});hero.addEventListener('pointerleave',()=>{tx=ty=0;go();});}
+
+/*MUSIC-START*/
+const noiseOf=ac=>{if(!ac._nz){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;ac._nz=b;}return ac._nz;};
+const tone=(ac,out,t,type,f0,f1,dur,peak)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.004+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05);};
+const hiss=(ac,out,t,type,f0,f1,q,dur,peak)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseOf(ac);s.loop=true;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.003+dur);s.connect(f);f.connect(g);g.connect(out);s.start(t,Math.random()*.9);s.stop(t+dur+.05);};
+/* original 4-bar night groove: drums, bass, electric piano stabs, a soft bell. 100 BPM, light swing */
+const mkMusic=(ac,dest)=>{
+  const S=60/100/4,mtof=m=>440*2**((m-69)/12);
+  const CH=[{r:34,v:[62,65,69,72]},{r:33,v:[60,64,67,71]},{r:31,v:[58,62,65,69]},{r:36,v:[58,62,64,69]}];
+  const bus=ac.createGain(),lp=ac.createBiquadFilter(),comp=ac.createDynamicsCompressor(),out=ac.createGain();
+  lp.type='lowpass';lp.frequency.value=9500;comp.threshold.value=-20;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;out.gain.value=.4;
+  bus.connect(lp);lp.connect(comp);comp.connect(out);out.connect(dest);
+  const ep=ac.createGain(),epf=ac.createBiquadFilter(),trem=ac.createGain(),lfo=ac.createOscillator(),lfg=ac.createGain();
+  epf.type='lowpass';epf.frequency.value=2600;lfo.frequency.value=4.4;lfg.gain.value=.14;lfo.connect(lfg);lfg.connect(trem.gain);lfo.start();
+  ep.connect(epf);epf.connect(trem);trem.connect(bus);
+  const ir=ac.createBuffer(2,Math.floor(ac.sampleRate*1.3),ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2.8;}
+  const rev=ac.createConvolver(),send=ac.createGain();rev.buffer=ir;send.gain.value=.16;trem.connect(send);send.connect(rev);rev.connect(bus);
+  const lead=ac.createGain(),dly=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();
+  dly.delayTime.value=S*3;fb.gain.value=.3;wet.gain.value=.4;lead.connect(bus);lead.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(wet);wet.connect(bus);wet.connect(send);
+  const kick=(t,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(46,t+.11);g.gain.setValueAtTime(.85*v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.32);};
+  const snare=(t,v)=>{hiss(ac,bus,t,'bandpass',1900,0,.7,.15,.42*v);hiss(ac,send,t,'bandpass',2400,0,.7,.1,.3*v);tone(ac,bus,t,'triangle',210,150,.08,.22*v);};
+  const hat=(t,v,open)=>hiss(ac,bus,t,'highpass',7800,0,.7,open?.2:.035,.13*v);
+  const bass=(t,f,d,v)=>{const o=ac.createOscillator(),s=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;s.frequency.value=f;fl.type='lowpass';fl.Q.value=5;fl.frequency.setValueAtTime(900,t);fl.frequency.exponentialRampToValueAtTime(220,t+.16);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.32*v,t+.008);g.gain.setValueAtTime(.32*v,t+Math.max(.03,d-.05));g.gain.exponentialRampToValueAtTime(.0001,t+d+.04);o.connect(fl);fl.connect(g);s.connect(g);g.connect(bus);o.start(t);s.start(t);o.stop(t+d+.1);s.stop(t+d+.1);};
+  const epn=(t,f,d,v)=>{const g=ac.createGain(),dk=Math.min(.18,d*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1*v,t+.006);g.gain.exponentialRampToValueAtTime(.055*v,t+dk);g.gain.setValueAtTime(.055*v,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);g.connect(ep);
+    [['sine',1,1],['triangle',1.003,.5]].forEach(([ty,r,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=f*r;og.gain.value=a;o.connect(og);og.connect(g);o.start(t);o.stop(t+d+.3);});
+    const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=f*4;og.gain.setValueAtTime(.25,t);og.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(og);og.connect(g);o.start(t);o.stop(t+.1);};
+  const bell=(t,f,v)=>{tone(ac,lead,t,'sine',f,0,.5,.07*v);tone(ac,lead,t,'triangle',f*2,0,.12,.025*v);};
+  const bar=(t0,n)=>{
+    const c=CH[n%4],nx=CH[(n+1)%4],T=k=>t0+k*S+(k%2?S*.16:0);
+    [0,7,10].forEach(k=>kick(T(k),k?.7:1));
+    [4,12].forEach(k=>snare(T(k),1));
+    if(n%4===3){snare(T(14),.25);snare(T(15),.4);}
+    for(let k=0;k<16;k++){if(k%2===0)hat(T(k),k%4===2?.9:.6,k===14&&n%2===1);else if(k%4===3)hat(T(k),.3,false);}
+    [[0,0,2.6,1],[3,12,.6,.6],[6,0,1.2,.8],[8,7,1.4,.8],[10,12,.6,.7],[12,0,1.4,.8],[14,7,.7,.6],[15,nx.r-1-c.r,.7,.6]].forEach(([k,o,d,v])=>bass(T(k),mtof(c.r+o),d*S,v));
+    if(n===0)c.v.forEach(m=>epn(T(0),mtof(m),2.6*S,1));
+    [[6,c,1.3,.7],[9,c,1,.6],[14,nx,4.4,.9]].forEach(([k,ch,d,v])=>ch.v.forEach(m=>epn(T(k),mtof(m),d*S,v)));
+    if(n%2===1)[4,7,10,13].forEach((k,i)=>bell(T(k),mtof(c.v[(i*3+n)%4]+12),1-i*.12));
+  };
+  return {bar,len:S*16,out,stop:()=>{const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.exponentialRampToValueAtTime(.0001,t+.4);setTimeout(()=>{try{lfo.stop();out.disconnect();}catch(e){}},5000);}};
+};
+/*MUSIC-END*/
+/* ===== sound: everything is synthesized with Web Audio, no audio files ===== */
+let AC=null,sfxBus=null,mus=null,sfxOn=true;
+try{sfxOn=localStorage.getItem('afo-sfx')!=='0';}catch(e){}
+const audio=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C();}catch(e){return null;}sfxBus=AC.createGain();sfxBus.gain.value=.5;sfxBus.connect(AC.destination);}if(AC.state==='suspended'&&!document.hidden)AC.resume().catch(()=>{});return AC;};
+const NOTES=[587.33,698.46,783.99,880,1046.5,1174.66];
+const sfx={
+  hover:i=>{const t=AC.currentTime,f=NOTES[(i||0)%NOTES.length];tone(AC,sfxBus,t,'triangle',f,f*1.5,.07,.15);hiss(AC,sfxBus,t,'highpass',6000,0,.7,.03,.05);},
+  click:()=>{const t=AC.currentTime;tone(AC,sfxBus,t,'square',330,110,.12,.12);tone(AC,sfxBus,t+.05,'triangle',1174.66,0,.14,.14);hiss(AC,sfxBus,t,'bandpass',1800,0,1,.06,.12);},
+  swoosh:()=>{const t=AC.currentTime;hiss(AC,sfxBus,t,'bandpass',300,4200,1.4,.42,.3);tone(AC,sfxBus,t,'sine',160,50,.3,.22);tone(AC,sfxBus,t+.3,'triangle',880,0,.16,.1);}
+};
+const play=(n,i,queue)=>{if(sfxOn&&AC&&(queue||AC.state==='running'))try{sfx[n](i);}catch(e){}};
+const pump=()=>{while(mus&&mus.next<AC.currentTime+1.3){mus.m.bar(mus.next,mus.n++);mus.next+=mus.m.len;}};
+const bBgm=$('bgm'),bSfx=$('sfx');
+bSfx.setAttribute('aria-pressed',sfxOn);
+bBgm.addEventListener('click',()=>{
+  if(mus){clearInterval(mus.timer);mus.m.stop();mus=null;}
+  else if(audio()){const m=mkMusic(AC,AC.destination),t=AC.currentTime;m.out.gain.setValueAtTime(.0001,t);m.out.gain.exponentialRampToValueAtTime(.4,t+.7);mus={m,n:0,next:t+.15,timer:setInterval(pump,200)};pump();}
+  bBgm.setAttribute('aria-pressed',!!mus);
+});
+bSfx.addEventListener('click',()=>{sfxOn=!sfxOn;try{localStorage.setItem('afo-sfx',sfxOn?'1':'0');}catch(e){}if(sfxOn)audio();bSfx.setAttribute('aria-pressed',sfxOn);});
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(sfxOn||mus)audio();},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else if(sfxOn||mus)AC.resume().catch(()=>{});});
+let lastH=null;
+addEventListener('pointerover',e=>{if(e.pointerType==='touch'||!e.target.closest)return;const el=e.target.closest('a,button');if(el===lastH)return;lastH=el;if(!el)return;const li=el.closest('li,.row,.item,.way')||el;play('hover',[...li.parentNode.children].indexOf(li));});
+addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('a,button');if(el)play(!reduce&&el.matches('a[href^="#"]')?'swoosh':'click',0,true);});
+const render=()=>{
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t];});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $('shopList').innerHTML=shop.map(s=>{const x=s[lang];const p=lang==='th'?`<small>${esc(t.from)}</small> ${esc(s.thb)} <small>THB</small>`:`<small>${esc(t.from)}</small> $${esc(s.usd)}`;return `<article class="item rv dn" style="--d:${shop.indexOf(s)*90}ms"><h3>${esc(x.t)}</h3><ul>${x.li.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="price">${p}</div><a class="btn" href="#contact">${esc(t.buy)}</a></article>`}).join('');
+  $('glist').innerHTML=games.map((gm,i)=>`<article class="row rv${i%2?' r':''}" style="--d:${i*80}ms"><div class="ico">${gm.cv}</div><div><span class="role">${gm.role==='owner'?'OWNER':'CONTRIBUTOR'}</span><h3>${esc(gm.n)}</h3><p class="by">${esc(t.by)} ${esc(gm.by)}</p></div><div class="num"><b data-v="${gm.visits}">${(gm.visits/1000).toFixed(1)}K</b><span>${esc(t.visits)}</span></div><div class="acts"><a class="btn" href="${esc(gm.url)}" target="_blank" rel="noopener">${esc(t.play)}</a>${gm.yt?`<a class="btn" href="${esc(gm.yt.v)}" target="_blank" rel="noopener">▶ ${esc(t.watch)}</a><span class="cred">${esc(t.vidBy)} <a href="${esc(gm.yt.cu)}" target="_blank" rel="noopener">${esc(gm.yt.ch)}</a></span>`:''}</div></article>`).join('');
+  $('ruleList').innerHTML=rules[lang].map(([b,s],i)=>`<div class="rule rv${i%2?' r':''}" style="--d:${i*70}ms"><em>${i+1}</em><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('ways').innerHTML=ways.map((w,i)=>`<div class="way rv r" style="--d:${i*90}ms"><span class="lbl">${esc(w.l)}</span><span class="val">${esc(w.v)}</span>${w.copy?`<button type="button" class="btn" data-i="${i}">${esc(t.copy)}</button>`:`<a class="btn" href="${esc(w.href)}" target="_blank" rel="noopener">${esc(t.open)}</a>`}</div>`).join('');
+  watch();
+};
+render();
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('afo-lang',lang);}catch(err){}render();});
+$('ways').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const t=T[lang];try{await navigator.clipboard.writeText(ways[+b.dataset.i].v);b.textContent=t.copied;}catch(err){b.textContent=t.nocopy;}setTimeout(()=>{b.textContent=t.copy;},1600);});
+}
+</script>
+</body>
+</html>
