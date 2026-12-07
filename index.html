@@ -4,27 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aforatoms Portfolio</title>
+<meta name="claude:search" content="Portfolio site for Aforatoms, a Roblox game scripter. It lists the games, services, working rules and contact links, and has a separate About view with skills, case notes and a timeline. It looks like a red, black and white game pause menu: cut-out letters, halftone dots, a menu selection that follows the pointer or the arrow keys, and sound toggles. In English and Thai.">
+<meta name="description" content="Aforatoms makes Roblox games: Luau scripting, UX/UI and server-side systems. Games, services and an about page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Kanit:ital,wght@0,400;0,600;1,800;1,900&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className="js";addEventListener("error",()=>{document.documentElement.className=""})}</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var c="js";try{if(sessionStorage.getItem("afo-in")==="1")c+=" noin"}catch(e){}document.documentElement.className=c;addEventListener("error",function(){document.documentElement.className=""})}</script>
 <style>
-/* VOICE a phantom-thief style game menu for a Roblox scripter: loud, slanted, three inks only
-   IDEA the page is a game pause menu: cut-paper letters, slashed bands, a tilted menu list
-   PICTURE hero = character art in a jagged cut-out beside the main menu, real halftone screens behind
-   COLOUR red #e60022, black, white. Nothing else.
+/* VOICE a phantom-thief style game menu for a Roblox scripter: loud, slanted, three inks, lit like a stage
+   IDEA the page is a pause menu you can operate: a selection shard, arrow keys, sound, slash wipes. About = the dossier screen
+   PICTURE character art in a jagged cut-out over turning focus rays; Thai ghost words behind the bands
+   COLOUR red #e60022, black, white. Gradients are light on those inks only: hot #ff3347 down to blood #64000e
    TYPE Kanit 900 italic (Latin + Thai) for menu type, cut-out letters mix Anton, Abril Fatface, Rubik Mono One
-   LAYOUT slashed full-width bands that interlock, rows offset and tilted, no boxes with shadows */
-:root{color-scheme:dark;--red:#e60022;--k:#0a0a0a;--w:#fff}
+   LAYOUT slashed full-width bands that interlock, rows offset and tilted, no boxes with soft shadows */
+:root{color-scheme:dark;--red:#e60022;--hot:#ff3347;--deep:#64000e;--k:#000;--w:#fff}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{margin:0;background:var(--k);color:var(--w);font:16px/1.55 Kanit,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
 main{overflow-x:clip}
 /* slashed joins: each band is a plain box, plus a small static triangle laid over the band above (no section-wide clip, so motion stays cheap) */
-.band{position:relative;padding:clamp(40px,6vw,84px) max(5vw,16px) calc(3vw + clamp(40px,6vw,84px))}
+.band{position:relative;isolation:isolate;padding:clamp(40px,6vw,84px) max(5vw,16px) calc(3vw + clamp(40px,6vw,84px))}
 .band::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:3vw;background:inherit;clip-path:polygon(0 0,100% 100%,0 100%)}
+.band.first::before{display:none}
+/* stage light: tonal gradients over the flat ink. Every one fades to nothing before the top edge, so the slashed join stays seamless */
+.band::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.red::after{background:radial-gradient(ellipse 72% 96% at 100% 100%,rgba(100,0,14,.92),rgba(100,0,14,0)),radial-gradient(ellipse 46% 44% at 22% 52%,rgba(255,51,71,.85),rgba(255,51,71,0))}
+.blk::after{background:radial-gradient(ellipse 58% 82% at 90% 48%,rgba(230,0,34,.38),rgba(230,0,34,0)),radial-gradient(ellipse 40% 60% at 0 100%,rgba(230,0,34,.22),rgba(230,0,34,0))}
+.wht::after{background:radial-gradient(ellipse 62% 94% at 0 100%,rgba(230,0,34,.22),rgba(230,0,34,0))}
 .wrap{position:relative;max-width:1180px;margin-inline:auto}
 .red{background:var(--red)}.blk{background:var(--k)}.wht{background:var(--w);color:var(--k)}
 /* real halftone: soft dots + a grey ramp, pushed through contrast so dots grow and shrink */
@@ -33,6 +42,21 @@ main{overflow-x:clip}
 .hw.k{mix-blend-mode:screen}.hw.k .ht{filter:contrast(60) invert(1)}
 .hw.k::after,.hw.w::after{content:"";position:absolute;inset:0;background:var(--red)}
 .hw.k::after{mix-blend-mode:multiply}.hw.w::after{mix-blend-mode:screen}
+/* ghost word: a huge Thai word printed faintly behind the band, slides sideways as the band scrolls past */
+.ghost{position:absolute;right:-1vw;top:0;z-index:-1;padding:.2em .08em 0;font:italic 900 var(--g,26vw)/1 Kanit,sans-serif;white-space:nowrap;color:rgba(230,0,34,.26);rotate:-7deg;transform-origin:100% 0;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,0) 98%);mask-image:linear-gradient(180deg,#000 40%,rgba(0,0,0,0) 98%)}
+.red .ghost{color:rgba(70,0,10,.3)}
+.wht .ghost{color:rgba(230,0,34,.11)}
+@keyframes gh{from{translate:8vw 0}to{translate:-8vw 0}}
+@supports (animation-timeline:view()){.js .ghost{animation:gh linear both;animation-timeline:view()}}
+/* pointer light: one soft disc that follows the cursor inside the band it is over */
+.spot{position:absolute;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,0))}
+.blk .spot{background:radial-gradient(closest-side,rgba(230,0,34,.36),rgba(230,0,34,0))}
+.wht .spot{background:radial-gradient(closest-side,rgba(230,0,34,.2),rgba(230,0,34,0))}
+/* focus rays behind a picture: a canvas the script paints once. They stand still until the music is on, then they turn */
+.rays{position:absolute;z-index:-1;left:50%;top:50%;width:205%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;opacity:.85;transition:opacity .3s}
+.blk .rays{width:160%}
+.mus .rays{animation:turn 70s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
 /* cut-paper letters */
 .rz{display:flex;flex-wrap:wrap;align-items:center;gap:.12em .34em;line-height:1;font-size:clamp(44px,8vw,104px);text-transform:uppercase}
 .rz i{font-style:normal;display:inline-block;padding:.04em .14em .06em;background:var(--w);color:var(--k);font-family:Anton,Kanit,sans-serif}
@@ -45,11 +69,21 @@ main{overflow-x:clip}
 .wht .rz i:nth-child(3n){background:var(--k);color:var(--w)}
 .sub{display:inline-block;margin-top:14px;padding:6px 16px;background:var(--k);color:var(--w);font-weight:600;transform:skewX(-10deg) rotate(-1.5deg)}
 .blk .sub{background:var(--w);color:var(--k)}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--k);color:var(--w);font:italic 900 18px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,scale .12s;border:0;cursor:pointer}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--k);color:var(--w);font:italic 900 18px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,scale .12s;border:0;cursor:pointer}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 66%);translate:-110% 0;pointer-events:none}
+.btn:hover::after{translate:110% 0;transition:translate .5s ease-out}
 .btn:hover{background:var(--red);color:var(--w);transform:skewX(-10deg) translateX(6px)}
 .red .btn:hover,.btn.inv:hover{background:var(--w);color:var(--k)}
 .btn.inv{background:var(--red)}.btn.lite{background:var(--w);color:var(--k)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--w);outline-offset:3px}.wht a:focus-visible,.wht button:focus-visible{outline-color:var(--red)}
+/* a menu = white rows on a black slab that runs off the left edge, plus one selection shard that glides to whichever row is picked */
+.mw{position:relative;isolation:isolate;width:fit-content}
+.mw::before{content:"";position:absolute;inset:-16px -46px -20px -100vw;z-index:-1;background:linear-gradient(100deg,#000 74%,#3a0008);clip-path:polygon(0 0,100% 8%,calc(100% - 36px) 100%,0 93%)}
+.shard{position:absolute;left:0;top:0;width:var(--sw,0);height:var(--sh,0);transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg));pointer-events:none;opacity:0;transition:transform .22s cubic-bezier(.2,1.25,.3,1),width .22s cubic-bezier(.2,1.25,.3,1),height .22s,opacity .25s}
+.on>.shard{opacity:1}
+.shard::before,.shard::after{content:"";position:absolute;inset:5% -6px;clip-path:polygon(0 12%,100% 0,96% 100%,3% 88%)}
+.shard::before{background:linear-gradient(100deg,var(--red),var(--hot));translate:9px 7px}
+.shard::after{background:var(--w)}
 /* ---- motion (only under html.js, which is never set with reduced motion) ---- */
 .hc{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px)}
 .hw.cv{mix-blend-mode:normal}.hw.cv::after{display:none}
@@ -68,12 +102,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--w);outline-offset:3
 .js .wp.in{clip-path:inset(0 0 0 0)}
 .js .logo b{animation:boil 3.4s ease-in-out infinite}
 /* slow device (measured in script): keep reveals and hovers, stop the always-on loops */
-.lite .hc{animation:none!important}
+.lite .hc,.lite .rays,.lite .ghost{animation:none!important}
 .lite .rz.in i,.lite .cut{animation-play-state:running,paused!important}
-.lite .cut::before,.lite .cut::after,.lite .vid::before,.lite .burst,.lite .logo b,.lite .hm a::before{animation-play-state:paused!important}
+.lite .cut::before,.lite .vid::before,.lite .burst,.lite .logo b,.lite .hm a::before{animation-play-state:paused!important}
+.lite .spot{display:none}
 .btn:active{scale:.94}
 .wipe{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;visibility:hidden}
-.wipe i{position:absolute;inset:-10% -60%;background:var(--k);border-right:44px solid var(--red);border-left:44px solid var(--w);transform:skewX(-14deg);translate:-115% 0}
+.wipe i{position:absolute;inset:-10% -60%;background:linear-gradient(100deg,#000 62%,#3a0008);border-right:44px solid var(--red);border-left:44px solid var(--w);transform:skewX(-14deg);translate:-115% 0}
 .wipe.go{visibility:visible}
 .wipe.go i{animation:wipe .72s cubic-bezier(.65,0,.35,1) both}
 @keyframes wipe{0%{translate:-115% 0}42%,58%{translate:0 0}100%{translate:115% 0}}
@@ -85,91 +120,146 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--w);outline-offset:3
 [aria-pressed=true] .eq i{animation:eq .5s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.35s}
 @keyframes eq{to{scale:1 1}}
+/* the music moves the page: while BGM is on the rays turn, and three shapes jump on every bass drum */
+.logo b{transition:scale .32s cubic-bezier(.2,.8,.2,1)}
+.bt .bst{scale:1.07;transition-duration:.03s}
+.bt .logo b{scale:1.22;transition-duration:.03s}
+.bt .rays{opacity:1;transition-duration:.03s}
+/* opening card: plays once per tab session, any key or click skips it */
+#intro{display:none}
+.js:not(.noin) #intro{display:grid;place-content:center;justify-items:center;gap:20px;position:fixed;inset:0;z-index:60;background:var(--k);overflow:hidden;animation:introOut .5s cubic-bezier(.7,0,.2,1) 1.3s both}
+#intro .ia{position:absolute;inset:-20% -30%;background:linear-gradient(100deg,var(--deep),var(--red) 48%,var(--hot));border-right:40px solid var(--w);transform:skewX(-14deg);translate:-125% 0;animation:slabIn .5s cubic-bezier(.2,.9,.2,1) .05s forwards}
+#intro .rz{position:relative;justify-content:center;font-size:clamp(40px,9vw,124px);padding:0 16px}
+#intro .rz.in i{animation-delay:calc(.25s + var(--i,0)*55ms),calc(var(--i,0)*-410ms)}
+#intro .it{position:relative;background:var(--w);color:var(--k);padding:6px 18px;font:italic 800 clamp(14px,2vw,20px) Kanit,sans-serif;text-transform:uppercase;transform:skewX(-10deg) rotate(-2deg);clip-path:inset(0 100% 0 0);animation:itIn .35s cubic-bezier(.7,0,.2,1) .8s forwards}
+@keyframes slabIn{to{translate:-38% 0}}
+@keyframes itIn{to{clip-path:inset(0 0 0 0)}}
+@keyframes introOut{from{clip-path:polygon(0 0,100% 0,100% 100%,-25% 100%)}to{clip-path:polygon(125% 0,100% 0,100% 100%,100% 100%);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><i class="ia"></i><p class="rz in" data-rz="Aforatoms"></p><span class="it">Roblox Scripting / UX UI / Programming</span></div>
 <div class="wipe" id="wipe" aria-hidden="true"><i></i></div>
 <div class="hud" role="group" aria-label="Sound"><button type="button" id="bgm" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>BGM</button><button type="button" id="sfx" aria-pressed="true">SFX</button></div>
 <style>
-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px 18px;padding:8px max(5vw,16px);background:var(--k);border-bottom:4px solid var(--red)}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px 16px;padding:8px max(5vw,16px);background:var(--k);border-bottom:4px solid var(--red);border-image:linear-gradient(90deg,var(--deep),var(--hot) 28%,var(--red) 62%,var(--deep)) 1}
 .logo{font:italic 900 24px Kanit,sans-serif;text-decoration:none;text-transform:uppercase;margin-right:auto;letter-spacing:-.01em}
 .logo b{background:var(--red);padding:0 8px;display:inline-block;transform:skewX(-10deg) rotate(-3deg);margin-right:2px}
 .keys{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.keys a{display:block;padding:9px 12px;font:italic 800 16px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg)}
+.keys a{display:block;padding:9px 12px;font:italic 800 16px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg);white-space:nowrap}
 .keys a:hover{background:var(--w);color:var(--k)}
 .keys a.cur{background:var(--red);color:var(--w)}
+body.about .k-home,body:not(.about) .k-abt{display:none}
+.swap{display:block;padding:7px 14px;background:var(--w);color:var(--k);font:italic 900 16px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap;transform:skewX(-10deg);transition:background .2s,color .2s}
+.swap:hover{background:var(--red);color:var(--w)}
 .lang{display:flex;transform:skewX(-10deg)}
 .lang button{min-width:46px;min-height:40px;border:0;background:#262626;color:var(--w);font:italic 900 15px Kanit,sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--red)}
-@media(max-width:760px){.keys{display:none}}
+@media(max-width:900px){.keys{display:none}}
+@media(max-width:440px){nav{gap:6px 9px}.logo{font-size:19px}.swap{font-size:14px;padding:7px 9px}.lang button{min-width:38px}}
 </style>
 <nav aria-label="Main">
   <a class="logo" href="#top"><b>A</b>foratoms</a>
-  <ul class="keys">
+  <ul class="keys k-home">
     <li><a href="#games" data-t="nGames"></a></li><li><a href="#work" data-t="nWork"></a></li><li><a href="#shop" data-t="nShop"></a></li><li><a href="#rules" data-t="nRules"></a></li><li><a href="#contact" data-t="nContact"></a></li>
   </ul>
+  <ul class="keys k-abt">
+    <li><a href="#about-skills" data-t="nSk"></a></li><li><a href="#about-work" data-t="nBw"></a></li><li><a href="#about-time" data-t="nTl"></a></li><li><a href="#about-contact" data-t="nContact"></a></li>
+  </ul>
+  <a class="swap" id="swap" href="#about">About me</a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="th">TH</button></div>
 </nav>
 
 <main>
+<div id="home">
 <style>
 .hero{padding-top:clamp(28px,4vw,56px);padding-bottom:calc(3vw + clamp(70px,7vw,100px));overflow:hidden}
-.hero::before{display:none}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(38px,6vw,84px)}
-.tag{display:inline-block;margin:22px 0 4px;padding:8px 18px;background:var(--k);font:italic 800 clamp(15px,1.9vw,20px) Kanit,sans-serif;text-transform:uppercase;transform:skewX(-10deg) rotate(-2deg)}
-.hm{list-style:none;margin:22px 0 0;padding:0;display:grid;justify-items:start}
-.hm a{position:relative;display:flex;align-items:baseline;gap:12px;padding:0 22px 2px 14px;font:italic 900 clamp(34px,5.2vw,62px)/1.08 Kanit,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--w);transition:transform .28s cubic-bezier(.2,.8,.2,1),color .2s}
-.hm a::before{content:"";position:absolute;inset:6% -4px;background:var(--k);clip-path:polygon(0 12%,100% 0,96% 100%,3% 88%);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tag{display:inline-block;margin:22px 0 4px;padding:8px 18px;background:var(--w);color:var(--k);font:italic 800 clamp(15px,1.9vw,20px) Kanit,sans-serif;text-transform:uppercase;transform:skewX(-10deg) rotate(-2deg)}
+.hmw{margin-top:26px}
+.js:not(.go) .hmw::before{translate:-115% 0}
+.js.go .hmw::before{transition:translate .65s cubic-bezier(.16,1,.3,1) .05s}
+.hm{position:relative;list-style:none;margin:0;padding:0;display:grid;justify-items:start}
+.hm li{transform:rotate(var(--r,0deg));margin-left:var(--m,0)}
+.hm li.cta{margin-top:12px}
+.hm a{position:relative;display:flex;align-items:baseline;gap:12px;padding:0 22px 2px 14px;font:italic 900 calc(clamp(29px,4.2vw,51px)*var(--z,1))/1.08 Kanit,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--w);transition:color .12s}
+.hm a::before{content:"";position:absolute;inset:6% -4px;background:var(--k);clip-path:polygon(0 12%,100% 0,96% 100%,3% 88%);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .12s}
 .hm a>*{position:relative}
-.hm a:hover,.hm a:focus-visible{color:var(--w);transform:translateX(14px)}
-.hm a:hover::before,.hm a:focus-visible::before{transform:scaleX(1)}
-.hm li:nth-child(1){transform:rotate(-5deg)}.hm li:nth-child(2){transform:rotate(-2deg);margin-left:5%}.hm li:nth-child(3){transform:rotate(-6deg);margin-left:1%}.hm li:nth-child(4){transform:rotate(-1deg);margin-left:9%}.hm li:nth-child(5){transform:rotate(-4deg);margin-left:3%}
-.hm li:nth-child(5){margin-top:10px}.hm li:nth-child(5) a::before{transform:scaleX(1)}
+.hm a::before{background:var(--w)}
+.hmw:not(.on) .hm a:hover,.hmw:not(.on) .hm a:focus-visible{color:var(--k)}
+.hmw:not(.on) .hm a:hover::before,.hmw:not(.on) .hm a:focus-visible::before,.hm .cta a::before{transform:scaleX(1)}
+.hm .cta a::before{background:linear-gradient(100deg,var(--red),var(--hot))}
+.hm .cta a,.hm .cta a:hover{color:var(--w)}
+.on .hm a.sel{color:var(--k)}
+.on .hm a.sel::before{opacity:0}
+.on .hm a:focus-visible{outline:0}
 .hm small{font:600 15px Kanit,sans-serif;text-transform:none;font-style:normal}
 html[lang=en] .hm small{display:none}
-.cut{position:relative;transform:rotate(3deg);margin:10px 4% 30px 0}
+.kh{display:none;margin:30px 0 0 4px;padding:4px 14px 4px 10px;align-items:center;gap:6px;background:var(--w);color:var(--k);font:600 13px/1 Kanit,sans-serif;transform:skewX(-10deg)}
+.kh kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;background:var(--k);color:var(--w);font:600 13px/1 Kanit,sans-serif}
+.kh span{margin-right:10px}.kh span:last-child{margin-right:0}
+@media(hover:hover) and (pointer:fine) and (min-width:821px){.js .kh{display:inline-flex}}
+/* the art stack: rays and the black burst stay still behind, only the paper cut-out sways, so the idle cost stays low */
+.art{position:relative;isolation:isolate;margin:0 6% 0 4%}
+.bst{position:absolute;inset:-14% -18%;z-index:-1;background:var(--k);clip-path:polygon(50% 0,60% 14%,76% 6%,78% 23%,95% 24%,88% 40%,100% 50%,88% 60%,95% 76%,78% 77%,76% 94%,60% 86%,50% 100%,40% 86%,24% 94%,22% 77%,5% 76%,12% 60%,0 50%,12% 40%,5% 24%,22% 23%,24% 6%,40% 14%);rotate:3deg;transition:scale .32s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.js:not(.go) .bst{opacity:0;scale:.3}
+.js:not(.go) .art .rays{opacity:0}
+.cut{position:relative;margin:0;transform:rotate(3deg)}
 .cut::before{content:"";position:absolute;inset:-16px -18px -20px -14px;background:var(--w);clip-path:polygon(4% 0,97% 3%,100% 52%,94% 100%,40% 96%,2% 100%,0 44%)}
-.cut::after{content:"";position:absolute;inset:-34px -40px auto auto;width:42%;aspect-ratio:1;background:var(--k);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);z-index:-1;animation:turn 40s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
 .cut img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;clip-path:polygon(3% 2%,96% 0,100% 50%,95% 98%,42% 100%,0 96%,2% 46%)}
-.js .cut{animation:slam .7s cubic-bezier(.16,1.2,.3,1) .15s both,sway 6s ease-in-out .9s infinite}
+.js:not(.go) .cut{opacity:0}
+.js.go .cut{animation:slam .7s cubic-bezier(.16,1.2,.3,1) .15s both,sway 6s ease-in-out .9s infinite}
 @keyframes slam{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
 @keyframes sway{50%{rotate:-1.6deg}}
 .js .cut::before{animation:breath 5s ease-in-out infinite}
 @keyframes breath{50%{rotate:-1.5deg;scale:1.025}}
-.js .hm li:nth-child(5) a::before{animation:hirep 2.2s ease-in-out infinite}
+.js .hm .cta a::before{animation:hirep 2.2s ease-in-out infinite}
 @keyframes hirep{50%{scale:1.05 1.14;rotate:-1deg}}
 .mq{position:absolute;left:-3%;right:-3%;bottom:calc(1.5vw + 2px);height:34px;background:var(--w);color:var(--k);overflow:hidden;rotate:1.72deg;display:flex;align-items:center;font:italic 900 17px Kanit,sans-serif;text-transform:uppercase;white-space:nowrap}
-.mq div{display:flex;flex:none;animation:mq 26s linear infinite}
+.mq div{display:flex;flex:none;animation:mq 30s linear infinite}
 .mq span{padding-left:22px}.mq span::after{content:"\2605";margin-left:22px;color:var(--red)}
 @keyframes mq{to{translate:-50% 0}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cut{max-width:440px;margin:0 auto 34px;order:-1}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);row-gap:64px}.art{width:100%;max-width:400px;margin:26px auto 0;order:-1}}
 </style>
-<section class="band red hero" id="top">
+<section class="band red hero first" id="top">
   <div class="hw"><div class="ht" style="--a:115deg;--s:16px"></div></div>
   <div class="wrap">
     <div>
       <h1 class="rz" data-rz="Aforatoms">Aforatoms</h1>
       <p class="tag wp">Roblox Scripting / UX UI / Programming</p>
-      <ul class="hm">
-        <li class="rv" style="--d:300ms"><a href="#games"><span>Games</span><small data-t="nGames"></small></a></li>
-        <li class="rv" style="--d:380ms"><a href="#work"><span>Work</span><small data-t="nWork"></small></a></li>
-        <li class="rv" style="--d:460ms"><a href="#shop"><span>Services</span><small data-t="nShop"></small></a></li>
-        <li class="rv" style="--d:540ms"><a href="#rules"><span>Rules</span><small data-t="nRules"></small></a></li>
-        <li class="rv" style="--d:620ms"><a href="#contact"><span>Hire me</span><small data-t="hire"></small></a></li>
-      </ul>
+      <div class="hmw mw" id="hmw">
+        <i class="shard" aria-hidden="true"></i>
+        <ul class="hm">
+          <li class="rv" style="--r:-5deg;--z:1.08;--d:300ms"><a href="#games"><span>Games</span><small data-t="nGames"></small></a></li>
+          <li class="rv" style="--r:-2deg;--m:30px;--z:.94;--d:370ms"><a href="#work"><span>Work</span><small data-t="nWork"></small></a></li>
+          <li class="rv" style="--r:-6deg;--m:6px;--d:440ms"><a href="#shop"><span>Services</span><small data-t="nShop"></small></a></li>
+          <li class="rv" style="--r:-1deg;--m:52px;--z:.9;--d:510ms"><a href="#rules"><span>Rules</span><small data-t="nRules"></small></a></li>
+          <li class="rv" style="--r:-4deg;--m:12px;--d:580ms"><a href="#about"><span>About me</span><small data-t="mAbout"></small></a></li>
+          <li class="rv cta" style="--r:-3deg;--m:28px;--z:1.04;--d:650ms"><a href="#contact"><span>Hire me</span><small data-t="hire"></small></a></li>
+        </ul>
+      </div>
+      <p class="kh" aria-hidden="true"><kbd>&uarr;</kbd><kbd>&darr;</kbd><span data-t="khSel"></span><kbd>Enter</kbd><span data-t="khOk"></span></p>
     </div>
-    <figure class="cut" style="margin-block:0"><img src="hero.jpg" alt="Aforatoms character art: a red-haired clown girl in a crown hat framing the view with her hands" fetchpriority="high"></figure>
+    <div class="art"><canvas class="rays" width="640" height="640" aria-hidden="true"></canvas><i class="bst" aria-hidden="true"></i><figure class="cut"><img src="hero.jpg" alt="Aforatoms character art: a red-haired clown girl in a crown hat framing the view with her hands" fetchpriority="high"></figure></div>
   </div>
   <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 </section>
 
 <style>
-.gh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:44px 0 54px}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px clamp(20px,5vw,60px);align-items:end}
+.tally{position:relative;text-align:right;transform:rotate(-2deg)}
+.tn{position:relative;display:inline-block;font:italic 900 clamp(52px,9.4vw,128px)/.9 Kanit,sans-serif;letter-spacing:-.02em}
+.tn::before{content:"";position:absolute;left:-14px;right:-18px;bottom:3%;height:36%;background:linear-gradient(100deg,var(--deep),var(--red) 45%,var(--hot));transform:skewX(-14deg);z-index:-1}
+.tlab{display:inline-block;margin-top:12px;padding:4px 14px;background:var(--w);color:var(--k);font-weight:600;transform:skewX(-10deg)}
+.tsp{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 26px}
+.tsp b{display:block;font:italic 900 clamp(22px,2.6vw,30px)/1 Kanit,sans-serif}
+.tsp span{font-size:13px;color:#d0d0d0}
+.asof{display:block;margin-top:8px;font-size:12px;color:#b5b5b5}
+.gh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:54px 0 54px}
 .vid{position:relative;transform:rotate(-2deg)}
-.vid::before{content:"";position:absolute;inset:-12px -14px -14px -12px;background:var(--red);clip-path:polygon(0 4%,98% 0,100% 94%,3% 100%)}
+.vid::before{content:"";position:absolute;inset:-12px -14px -14px -12px;background:linear-gradient(120deg,var(--hot),var(--red) 42%,var(--deep));clip-path:polygon(0 4%,98% 0,100% 94%,3% 100%)}
 .vid video{position:relative;display:block;width:100%;aspect-ratio:1536/752;object-fit:cover;background:#000;clip-path:polygon(1% 3%,99% 0,98% 97%,0 100%)}
 .burst{position:absolute;left:-26px;top:-34px;width:128px;aspect-ratio:1;display:grid;place-items:center;background:var(--w);color:var(--k);font:italic 900 15px Kanit,sans-serif;transform:rotate(-12deg);clip-path:polygon(50% 0,60% 14%,76% 6%,78% 23%,95% 24%,88% 40%,100% 50%,88% 60%,95% 76%,78% 77%,76% 94%,60% 86%,50% 100%,40% 86%,24% 94%,22% 77%,5% 76%,12% 60%,0 50%,12% 40%,5% 24%,22% 23%,24% 6%,40% 14%)}
 .gh h3{font:italic 900 clamp(34px,5vw,60px)/1 Kanit,sans-serif;text-transform:uppercase;transform:rotate(-3deg);transform-origin:left}
@@ -180,10 +270,14 @@ html[lang=en] .hm small{display:none}
 @keyframes pop{50%{rotate:10deg;scale:1.1}}
 .rows{display:grid;gap:18px}
 .row{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:14px 26px 14px 16px;background:var(--w);color:var(--k);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);transition:transform .18s}
+.row::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(230,0,34,0) 38%,rgba(230,0,34,.2) 50%,rgba(230,0,34,0) 62%);translate:-100% 0;pointer-events:none}
+.row:hover::after{translate:100% 0;transition:translate .6s ease-out}
 .row:nth-child(odd){transform:rotate(-1deg)}.row:nth-child(even){transform:rotate(.7deg);margin-left:clamp(0px,5vw,64px)}
-.row:nth-child(3n){background:var(--red);color:var(--w)}
+.row:nth-child(3n){background:linear-gradient(100deg,var(--red) 50%,var(--deep) 130%);color:var(--w)}
+.row:nth-child(3n)::after{background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 62%)}
 .row:hover{transform:translateX(12px) rotate(0)}
-.ico{width:92px;aspect-ratio:1;background:var(--k);overflow:hidden;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.ico{width:92px;aspect-ratio:1;background:var(--k);overflow:hidden;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);transition:scale .25s cubic-bezier(.2,1.4,.3,1),rotate .25s}
+.row:hover .ico{scale:1.08;rotate:-4deg}
 .ico img,.ico svg{display:block;width:100%;height:100%;object-fit:cover}
 .role{font:italic 900 13px Kanit,sans-serif;background:var(--k);color:var(--w);padding:1px 10px;display:inline-block;transform:skewX(-10deg)}
 .row h3{font:italic 900 clamp(24px,3.2vw,36px)/1.05 Kanit,sans-serif;text-transform:uppercase}
@@ -196,14 +290,16 @@ html[lang=en] .hm small{display:none}
 .acts .btn{min-height:40px;font-size:15px;padding:0 16px}
 .row:nth-child(3n) .btn:hover{background:var(--w);color:var(--k)}
 .cred{font-size:13px}.cred a{font-weight:600}
-@media(max-width:820px){.gh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.gh{grid-template-columns:minmax(0,1fr)}.gtop{grid-template-columns:minmax(0,1fr)}.tally{text-align:left;justify-self:start;margin-left:6px}.tsp{justify-content:flex-start}}
 @media(max-width:560px){.row{grid-template-columns:64px minmax(0,1fr);padding-right:30px}.ico{width:64px}.num{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.acts{grid-column:1/-1}.burst{left:-8px;width:104px}}
 </style>
 <section class="band blk" id="games">
   <div class="hw k"><div class="ht" style="--a:180deg;--s:18px"></div></div>
   <div class="wrap">
-    <h2 class="rz" data-rz="Games">Games</h2>
-    <p class="sub wp" data-t="gamesP"></p>
+    <div class="gtop">
+      <div><h2 class="rz" data-rz="Games">Games</h2><p class="sub wp" data-t="gamesP"></p></div>
+      <div class="tally rv r"><b class="tn" id="tv" data-f="n"></b><br><span class="tlab" data-t="tAll"></span><ul class="tsp"><li><b id="tOwnV"></b><span data-t="tOwn"></span></li><li><b id="tConV"></b><span data-t="tCon"></span></li></ul><small class="asof" data-t="asof"></small></div>
+    </div>
     <div class="gh">
       <div class="vid rv"><video id="ghv" src="menu.mp4" poster="menu.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Grand Horizon main menu"></video><span class="burst">UPCOMING</span></div>
       <div class="rv r" style="--d:.12s"><h3><span>Grand</span> Horizon</h3><p data-t="ghP"></p><a class="btn inv" href="https://discord.gg/G3QcVVxk4d" target="_blank" rel="noopener" data-t="joinDiscord"></a></div>
@@ -215,10 +311,11 @@ html[lang=en] .hm small{display:none}
 <style>
 #work{text-align:center}
 #work .rz{justify-content:center;font-size:clamp(44px,9vw,128px);padding-block:20px}
-#contact .rz{font-size:clamp(40px,6.2vw,86px)}
+#contact .rz,#about-contact .rz{font-size:clamp(40px,6.2vw,86px)}
 </style>
 <section class="band wht" id="work">
   <div class="hw w"><div class="ht" style="--a:300deg;--s:20px"></div></div>
+  <span class="ghost" aria-hidden="true" style="--g:24vw">ผลงาน</span>
   <div class="wrap">
     <p class="sub wp" style="margin:0 0 10px" data-t="workH"></p>
     <h2 class="rz" data-rz="Coming Soon">Coming Soon</h2>
@@ -228,26 +325,26 @@ html[lang=en] .hm small{display:none}
 
 <style>
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;margin-top:44px}
-.item{position:relative;background:var(--k);padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.item{position:relative;background:linear-gradient(165deg,#000 55%,#3a0008);padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px}
 .item:nth-child(1){clip-path:polygon(0 3%,100% 0,96% 100%,4% 96%);transform:rotate(-2deg)}
 .item:nth-child(2){clip-path:polygon(3% 0,97% 4%,100% 97%,0 100%);transform:rotate(1.5deg) translateY(18px);background:var(--w);color:var(--k)}
 .item:nth-child(3){clip-path:polygon(0 0,100% 5%,97% 95%,2% 100%);transform:rotate(-1deg)}
 .item:nth-child(4){clip-path:polygon(4% 4%,100% 0,98% 100%,0 95%);transform:rotate(2.5deg) translateY(14px);background:var(--w);color:var(--k)}
 .item h3{font:italic 900 26px/1.05 Kanit,sans-serif;text-transform:uppercase}
-.item ul{margin:0;padding:0;list-style:none;flex:1}
-.item li{padding:4px 0 4px 18px;position:relative}
-.item li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:4px;background:var(--red);transform:skewX(-20deg)}
+.item ul,.skp ul{margin:0;padding:0;list-style:none;flex:1}
+.item li,.skp li{padding:4px 0 4px 18px;position:relative}
+.item li::before,.skp li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:4px;background:var(--red);transform:skewX(-20deg)}
 .price{font:italic 900 40px/1 Kanit,sans-serif;color:var(--red)}
 .price small{font:600 14px Kanit,sans-serif;color:inherit;opacity:.9}
 .item .btn{align-self:flex-start;background:var(--red)}
 .item:nth-child(even) .btn{background:var(--k)}
 .item .btn:hover{background:var(--w);color:var(--k)}.item:nth-child(even) .btn:hover{background:var(--red);color:var(--w)}
-.note{margin-top:34px;font-size:14px}
 @media(max-width:980px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.shop{grid-template-columns:minmax(0,1fr)}.item:nth-child(n){transform:rotate(-1deg)}.item:nth-child(even){transform:rotate(1deg)}}
 </style>
 <section class="band red" id="shop">
   <div class="hw"><div class="ht" style="--a:140deg;--s:15px"></div></div>
+  <span class="ghost" aria-hidden="true" style="--g:25vw">บริการ</span>
   <div class="wrap">
     <h2 class="rz" data-rz="Services">Services</h2>
     <p class="sub wp" data-t="shopP"></p>
@@ -259,7 +356,7 @@ html[lang=en] .hm small{display:none}
 <style>
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(20px,5vw,70px);margin-top:40px}
 .rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center;padding:14px 0;position:relative}
-.rule::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--red);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1) calc(var(--d,0s) + .2s)}
+.rule::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--hot),var(--red) 40%,var(--deep));transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1) calc(var(--d,0s) + .2s)}
 .js .rule:not(.in)::after{transform:scaleX(0)}
 .rule:nth-child(odd){transform:rotate(-1.2deg)}.rule:nth-child(even){transform:rotate(.8deg)}
 .rule em{grid-row:span 2;font:italic 900 64px/.9 Kanit,sans-serif;color:var(--red)}
@@ -267,10 +364,11 @@ html[lang=en] .hm small{display:none}
 .rule span{color:#d0d0d0}
 @media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
 #rules .hw{bottom:auto;height:calc(3vw + 300px)}
-@media(max-width:820px){#contact .hw{bottom:auto;height:260px}}
+@media(max-width:820px){#contact .hw,#about-contact .hw{bottom:auto;height:260px}}
 </style>
 <section class="band blk" id="rules">
   <div class="hw k"><div class="ht" style="--a:65deg;--s:18px"></div></div>
+  <span class="ghost" aria-hidden="true" style="--g:26vw">กติกา</span>
   <div class="wrap">
     <h2 class="rz" data-rz="Rules">Rules</h2>
     <p class="sub wp" data-t="rulesP"></p>
@@ -279,19 +377,21 @@ html[lang=en] .hm small{display:none}
 </section>
 
 <style>
-#contact{padding-bottom:clamp(50px,7vw,90px)}
+#contact,#about-contact{padding-bottom:clamp(50px,7vw,90px)}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:center}
 .ct p.say{margin-top:22px;background:var(--w);padding:6px 10px;font-weight:600;max-width:42ch;font-size:17px}
 .ways{display:grid;gap:14px}
 .way{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--k);color:var(--w);padding:10px 12px 10px 20px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
-.way:nth-child(2){margin-left:6%;background:var(--red)}.way:nth-child(3){margin-left:2%}
+.way:nth-child(2){margin-left:6%;background:linear-gradient(100deg,var(--red) 55%,var(--deep) 140%)}.way:nth-child(3){margin-left:2%}
 .way .lbl{font:italic 900 18px Kanit,sans-serif;text-transform:uppercase}
 .way .val{font-weight:600;overflow-wrap:anywhere}
+.way .url{display:none}
 .way .btn{min-height:44px;background:var(--w);color:var(--k);margin-right:10px}
+.way .btn::after,.btn.lite::after{background:linear-gradient(100deg,rgba(230,0,34,0) 34%,rgba(230,0,34,.3) 50%,rgba(230,0,34,0) 66%)}
 .way .btn:hover{background:var(--red);color:var(--w)}.way:nth-child(2) .btn:hover{background:var(--k)}
 @media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}.way:nth-child(n){margin-left:0}}
 @media(max-width:440px){.way{grid-template-columns:minmax(0,1fr) auto}.way .lbl{grid-column:1/-1}}
-footer{background:var(--k);padding:18px max(5vw,16px) 74px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:italic 800 14px Kanit,sans-serif;text-transform:uppercase;border-top:4px solid var(--red)}
+footer{background:var(--k);padding:18px max(5vw,16px) 74px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:italic 800 14px Kanit,sans-serif;text-transform:uppercase;border-top:4px solid var(--red);border-image:linear-gradient(90deg,var(--deep),var(--hot) 28%,var(--red) 62%,var(--deep)) 1}
 </style>
 <section class="band wht" id="contact">
   <div class="hw w"><div class="ht" style="--a:30deg;--s:16px"></div></div>
@@ -300,16 +400,228 @@ footer{background:var(--k);padding:18px max(5vw,16px) 74px;display:flex;flex-wra
     <div class="ways" id="ways"></div>
   </div>
 </section>
+</div>
+
+<div id="about">
+<style>
+/* ===== about view: the dossier screen. Same inks, slower pace, bigger reading text ===== */
+.abg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,6vw,76px);align-items:center}
+.abg h1{font-size:clamp(40px,6.6vw,92px)}
+.lead{margin-top:26px;font:italic 800 clamp(21px,2.5vw,31px)/1.3 Kanit,sans-serif;max-width:22em}
+.bd{margin-top:14px;max-width:35em;font-size:17px;line-height:1.75;color:#e6e6e6}
+.acts2{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:28px}
+.ponly{display:none}
+.idc{position:relative;transform:rotate(3deg);margin:14px 4% 14px 0}
+.idc .slab{position:absolute;inset:0;z-index:-1;background:linear-gradient(140deg,var(--hot),var(--red) 45%,var(--deep));clip-path:polygon(3% 0,100% 2%,97% 100%,0 97%);translate:16px 16px}
+.idp{position:relative;background:var(--w);color:var(--k);padding:30px 30px 24px;clip-path:polygon(3% 0,100% 2%,97% 100%,0 97%)}
+.idn{font:italic 900 clamp(30px,3.6vw,46px)/1 Kanit,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.idn b{display:inline-block;margin-right:3px;padding:0 10px;background:var(--red);color:var(--w);transform:skewX(-10deg) rotate(-3deg)}
+.idl{margin:20px 0 0;display:grid;gap:9px}
+.idl div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding-bottom:7px;border-bottom:3px solid var(--k)}
+.idl dt{padding:1px 10px;background:var(--k);color:var(--w);font:italic 900 13px Kanit,sans-serif;transform:skewX(-10deg)}
+.idl dd{margin:0;font-weight:600;text-align:right}
+.idl dd b{font:italic 900 30px/1 Kanit,sans-serif;color:var(--red)}
+.idg{display:flex;gap:8px;margin-top:18px}
+.idg img{display:block;width:25%;aspect-ratio:1;object-fit:cover;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.ids{margin-top:10px;font-size:12px;color:#444}
+@media(max-width:820px){.abg{grid-template-columns:minmax(0,1fr)}.idc{max-width:440px;margin:6px 16px 10px 0}#about-me .hw{top:auto;height:520px}}
+
+.skg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5vw,64px);align-items:center;margin-top:44px}
+.skw{margin:14px 0 20px}
+.skl{position:relative;list-style:none;margin:0;padding:0;display:grid;justify-items:start;gap:6px}
+.skl li{transform:rotate(var(--r,0deg));margin-left:var(--m,0)}
+.skb{position:relative;display:block;padding:3px 22px 5px 14px;border:0;background:none;color:var(--w);font:italic 900 clamp(21px,2.75vw,37px)/1.2 Kanit,sans-serif;text-transform:uppercase;text-align:left;cursor:pointer;transition:color .12s}
+.on .skb.sel{color:var(--k)}
+.skw:not(.on) .skb[aria-pressed=true]{background:var(--w);color:var(--k)}
+.on .skb:focus-visible{outline:0}
+.skd{position:relative}
+.skp{background:var(--w);color:var(--k);padding:30px 28px 26px;clip-path:polygon(0 3%,100% 0,97% 100%,3% 96%);transform:rotate(1.5deg)}
+.skp:not(.on){display:none}
+.skp h3{font:italic 900 26px/1.1 Kanit,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.skp li{font-size:17px}
+.skt{margin-top:14px;font-size:14px;color:#444}
+.js .skp.on{animation:skin .3s cubic-bezier(.2,1.2,.3,1)}
+@keyframes skin{from{opacity:0;translate:26px 0}}
+.toolsH{margin-top:40px;font:italic 900 22px/1 Kanit,sans-serif;text-transform:uppercase}
+.tools{list-style:none;display:flex;flex-wrap:wrap;gap:10px 12px;margin:14px 0 0;padding:0}
+.tools li{padding:5px 15px;background:rgba(0,0,0,.34);font:italic 800 17px Kanit,sans-serif;transform:skewX(-10deg);transition:background .2s,color .2s,translate .25s cubic-bezier(.2,1.4,.3,1)}
+.tools li.lit{background:var(--w);color:var(--k);translate:0 -4px}
+@media(max-width:820px){.skg{grid-template-columns:minmax(0,1fr)}}
+
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;margin-top:48px}
+.case{position:relative;background:linear-gradient(170deg,#000 60%,#3a0008);color:var(--w);padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.case:nth-child(1){clip-path:polygon(0 2%,100% 0,97% 100%,3% 97%);transform:rotate(-1.5deg)}
+.case:nth-child(2){clip-path:polygon(2% 0,98% 3%,100% 98%,0 100%);transform:rotate(1deg) translateY(18px)}
+.case:nth-child(3){clip-path:polygon(0 0,100% 3%,98% 97%,2% 100%);transform:rotate(-.8deg)}
+.case .pj{align-self:flex-start;padding:1px 10px;background:var(--red);font:italic 900 13px Kanit,sans-serif;transform:skewX(-10deg)}
+.case h3{font:italic 900 25px/1.12 Kanit,sans-serif;text-transform:uppercase}
+.case img{display:block;width:100%;aspect-ratio:960/470;object-fit:cover;clip-path:polygon(0 4%,100% 0,98% 96%,2% 100%)}
+.case dl{margin:0;display:grid;gap:12px}
+.case dt{display:inline-block;padding:0 9px;background:var(--w);color:var(--k);font:italic 900 13px/1.6 Kanit,sans-serif;transform:skewX(-10deg)}
+.case dd{margin:5px 0 0;color:#e0e0e0;font-size:15.5px;line-height:1.7}
+.case .btn{align-self:flex-start;margin-top:4px;min-height:40px;font-size:15px;padding:0 16px;background:var(--red)}
+.case .btn:hover{background:var(--w);color:var(--k)}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0 0 0 2px}
+.flow li{position:relative;padding:2px 10px;border:2px solid var(--w);font:italic 900 13px/1.5 Kanit,sans-serif;transform:skewX(-10deg)}
+.flow li:not(:first-child)::before{content:"";position:absolute;right:calc(100% + 8px);top:50%;width:8px;height:10px;margin-top:-5px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+.flow li:last-child{background:var(--red);border-color:var(--red)}
+@media(max-width:940px){.cases{grid-template-columns:minmax(0,1fr)}.case:nth-child(n){transform:rotate(-.6deg)}.case:nth-child(even){transform:rotate(.6deg)}}
+
+.tl{position:relative;isolation:isolate;list-style:none;margin:48px 0 0;padding:0;display:grid;gap:20px}
+.tl::before{content:"";position:absolute;z-index:-1;left:56px;top:24px;bottom:24px;width:6px;background:linear-gradient(180deg,var(--hot),var(--red) 55%,var(--deep))}
+.tli{display:grid;grid-template-columns:118px minmax(0,1fr);gap:22px;align-items:center}
+.dt{padding:9px 6px 11px;background:linear-gradient(150deg,var(--hot),var(--red) 50%,var(--deep) 130%);text-align:center;clip-path:polygon(6% 0,100% 4%,94% 100%,0 95%);transform:rotate(-5deg)}
+.tli:nth-child(even) .dt{background:var(--w);color:var(--k);transform:rotate(4deg)}
+.dt b{display:block;font:italic 900 52px/.9 Kanit,sans-serif}
+.dt b.sm{font-size:30px;line-height:1.5}
+.dt span{display:block;font:italic 900 15px/1.3 Kanit,sans-serif}
+.tc{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:14px 32px 14px 16px;background:var(--w);color:var(--k);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.tli:nth-child(odd) .tc{transform:rotate(-.6deg)}.tli:nth-child(even) .tc{transform:rotate(.5deg)}
+.tico{width:72px;aspect-ratio:1;background:var(--k);overflow:hidden;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.tico img{display:block;width:100%;height:100%;object-fit:cover}
+.tc h3{font:italic 900 clamp(22px,2.8vw,31px)/1.05 Kanit,sans-serif;text-transform:uppercase}
+.tc p{font-size:15.5px;line-height:1.6}
+.tc .ln{margin-top:3px;font-weight:600}
+.tc .num b{font-size:clamp(28px,3.6vw,44px)}
+@media(max-width:700px){.tl::before{left:38px}.tli{grid-template-columns:80px minmax(0,1fr);gap:12px}.dt b{font-size:36px}.dt b.sm{font-size:21px}.dt span{font-size:12px}.tc{grid-template-columns:minmax(0,1fr);padding-right:26px}.tico{display:none}.tc .num{text-align:left;display:flex;align-items:baseline;gap:8px}}
+</style>
+<section class="band blk first" id="about-me">
+  <div class="hw k"><div class="ht" style="--a:78deg;--s:18px;--t:.55"></div></div>
+  <div class="wrap">
+    <div class="abg">
+      <div>
+        <h1 class="rz" data-rz="About me">About me</h1>
+        <p class="sub wp" data-t="aSub"></p>
+        <p class="lead" data-t="aLead"></p>
+        <p class="bd" id="aP1"></p>
+        <p class="bd" data-t="aP2"></p>
+        <p class="bd ponly"><span data-t="webAt"></span> aforatomsgmail-blip.github.io</p>
+        <div class="acts2"><a class="btn inv" href="#games" data-t="aSee"></a><a class="btn lite" href="#about-contact" data-t="nContact"></a><button type="button" class="btn lite" id="pdf" data-t="aPdf" hidden></button></div>
+      </div>
+      <aside class="idc rv r" aria-label="Profile card">
+        <canvas class="rays" width="640" height="640" data-c="230,0,34" data-a=".5" aria-hidden="true"></canvas><i class="slab"></i>
+        <div class="idp">
+          <p class="idn"><b>A</b>foratoms</p>
+          <dl class="idl" id="idl"></dl>
+          <div class="idg"><img src="anypiece.jpg" alt="Any Piece icon" loading="lazy"><img src="cheapsea.jpg" alt="Cheap Sea icon" loading="lazy"><img src="atom.jpg" alt="Atom Piece icon" loading="lazy"><img src="potential.jpg" alt="Potential Piece icon" loading="lazy"></div>
+          <p class="ids" data-t="asof"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="about-skills">
+  <div class="hw"><div class="ht" style="--a:120deg;--s:15px"></div></div>
+  <span class="ghost" aria-hidden="true" style="--g:26vw">ทักษะ</span>
+  <div class="wrap">
+    <h2 class="rz" data-rz="Skills">Skills</h2>
+    <p class="sub wp"><span data-t="skSub"></span> <span class="np" data-t="skHint"></span></p>
+    <div class="skg">
+      <div class="skw mw" id="skw"><i class="shard" aria-hidden="true"></i><ul class="skl" id="skl"></ul></div>
+      <div class="skd" id="skd"></div>
+    </div>
+    <h3 class="toolsH" data-t="toolsH"></h3>
+    <ul class="tools" id="tools"></ul>
+  </div>
+</section>
+
+<section class="band wht" id="about-work">
+  <div class="hw w"><div class="ht" style="--a:300deg;--s:20px"></div></div>
+  <span class="ghost" aria-hidden="true" style="--g:19vw">เบื้องหลัง</span>
+  <div class="wrap">
+    <h2 class="rz" data-rz="Behind the work">Behind the work</h2>
+    <p class="sub wp" data-t="bwSub"></p>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section class="band blk" id="about-time">
+  <div class="hw k"><div class="ht" style="--a:65deg;--s:18px"></div></div>
+  <span class="ghost" aria-hidden="true" style="--g:22vw">เส้นทาง</span>
+  <div class="wrap">
+    <h2 class="rz" data-rz="Timeline">Timeline</h2>
+    <p class="sub wp" data-t="tlSub"></p>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band wht" id="about-contact">
+  <div class="hw w"><div class="ht" style="--a:30deg;--s:16px"></div></div>
+  <div class="wrap ct">
+    <div><h2 class="rz" data-rz="Contact">Contact</h2><p class="say" data-t="aCt"></p></div>
+    <div class="ways" id="ways2"></div>
+  </div>
+</section>
+</div>
 </main>
 <footer><span>© Aforatoms</span><span>Roblox Scripting / UX UI / Programming</span></footer>
+<style>
+/* paper: the about view saves as a PDF. Same inks, tighter layout, nothing that moves or needs a click */
+@media print{
+  @page{size:A4;margin:0}
+  html{scroll-behavior:auto}
+  body{font-size:13px}
+  nav,footer,.hud,.wipe,#intro,.hw,.lw,.mq,.kh,.acts2,.btn,.skw,.ghost,.toolsH,.tools,.np{display:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .js .rv,.js .wp{opacity:1!important;translate:none!important;rotate:none!important}
+  .js .wp{clip-path:none!important}
+  .js .rz i,.js:not(.go) .cut{opacity:1!important}
+  .band{padding:7mm 13mm 7mm}
+  #about-work,#about-time{break-before:page}
+  h2,h3,.sub{break-after:avoid}
+  .band::before{display:none}
+  .rz,.abg h1,#about-contact .rz{font-size:40px}
+  .sub{margin-top:9px}
+  .ponly{display:block}
+  .abg{grid-template-columns:1.15fr .85fr;gap:9mm;align-items:start}
+  .lead{margin-top:14px;font-size:19px}
+  .bd{margin-top:8px;font-size:13px;line-height:1.65}
+  .idc{max-width:none;margin:0 6px 0 0}
+  .idp{padding:18px 18px 14px}
+  .idn{font-size:26px}
+  .idl{margin-top:12px;gap:6px}
+  .idl dd b{font-size:22px}
+  .skg{display:block;margin-top:5mm}
+  .skd{display:grid;grid-template-columns:1fr 1fr;gap:4mm 5mm}
+  .skp,.skp:not(.on){display:block;padding:13px 18px 11px;transform:none;break-inside:avoid}
+  .skp h3{font-size:18px;margin-bottom:6px}
+  .skp li{font-size:13px;padding-block:2px}
+  .skt{margin-top:8px;font-size:11px}
+  .cases{grid-template-columns:1fr;gap:5mm;margin-top:7mm}
+  .case:nth-child(n){transform:none;padding:14px 18px;gap:8px;break-inside:avoid}
+  .case h3{font-size:18px}
+  .case dl{grid-template-columns:repeat(3,1fr);gap:5mm}
+  .case dd{font-size:12px;line-height:1.55}
+  .case:has(img){display:grid;grid-template-columns:32% 1fr;column-gap:6mm;align-items:start}
+  .case:has(img) img{grid-row:1/span 3}
+  .case:has(img)>:not(img){grid-column:2}
+  .tl{margin-top:5mm;gap:3mm}
+  .tl::before{left:40px}
+  .tli{grid-template-columns:86px 1fr;gap:14px;break-inside:avoid}
+  .dt b{font-size:34px}.dt b.sm{font-size:20px}.dt span{font-size:11px}
+  .tc{grid-template-columns:50px 1fr auto;padding:9px 26px 9px 12px}
+  .tico{display:block;width:50px}
+  .tc h3{font-size:19px}
+  .tc p{font-size:12px}
+  .tc .num{grid-column:auto;display:block;text-align:right}
+  .tc .num b{font-size:26px}
+  .ct{grid-template-columns:1fr 1fr;gap:9mm}
+  .ways{gap:6px}
+  .ct p.say{margin-top:12px;font-size:13px}
+  .way{grid-template-columns:96px 1fr;padding:6px 12px 6px 18px;margin-left:0!important;break-inside:avoid}
+  .way .lbl{font-size:15px}
+  .way .url{display:block;grid-column:1/-1;font-size:10.5px}
+}
+</style>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,$=id=>document.getElementById(id);
 
 /* ===== halftone: drawn once per size on a canvas, so drifting it is free ===== */
-const hts=[...document.querySelectorAll('.hw')].map(hw=>{const d=hw.querySelector('.ht'),cv=document.createElement('canvas');cv.className='hc';const a=parseFloat(d.style.getPropertyValue('--a'))||160,s=parseFloat(d.style.getPropertyValue('--s'))||14;cv.style.setProperty('--s',s+'px');d.replaceWith(cv);hw.classList.add('cv');return {hw,cv,a,s,col:hw.classList.contains('k')||hw.classList.contains('w')?'#e60022':'#0a0a0a'};});
+const hts=[...document.querySelectorAll('.hw')].map(hw=>{const d=hw.querySelector('.ht'),cv=document.createElement('canvas');cv.className='hc';const a=parseFloat(d.style.getPropertyValue('--a'))||160,s=parseFloat(d.style.getPropertyValue('--s'))||14,t=parseFloat(d.style.getPropertyValue('--t'))||.22;cv.style.setProperty('--s',s+'px');d.replaceWith(cv);hw.classList.add('cv');return {hw,cv,a,s,t,col:hw.classList.contains('k')||hw.classList.contains('w')?'#e60022':'#000'};});
 const drawHT=h=>{
   const W=h.hw.clientWidth+48,H=h.hw.clientHeight+48,s=h.s;if(W<=48||H<=48)return;
   const d=Math.min(devicePixelRatio||1,1.5),g=h.cv.getContext('2d');
@@ -317,8 +629,8 @@ const drawHT=h=>{
   const r=h.a*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),L=Math.abs(W*dx)+Math.abs(H*dy);
   g.beginPath();
   for(let y=s/2;y<H+s;y+=s)for(let x=s/2;x<W+s;x+=s){
-    const t=((x-W/2)*dx+(y-H/2)*dy)/L+.5;if(t<=.22)continue;
-    const rad=Math.min(1,(t-.22)/.78)*s*.46;if(rad<.4)continue;
+    const t=((x-W/2)*dx+(y-H/2)*dy)/L+.5;if(t<=h.t)continue;
+    const rad=Math.min(1,(t-h.t)/(1-h.t))*s*.46;if(rad<.4)continue;
     g.moveTo(x+rad,y);g.arc(x,y,rad,0,6.2832);
   }
   g.fill();
@@ -327,66 +639,179 @@ const hro=new ResizeObserver(es=>es.forEach(e=>{const h=hts.find(x=>x.hw===e.tar
 hts.forEach(h=>hro.observe(h.hw));
 
 document.querySelectorAll('[data-rz]').forEach(el=>{const s=el.dataset.rz;let n=0;el.setAttribute('aria-label',s);el.innerHTML=s.split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<i style="--i:${n++}">${esc(c)}</i>`).join('')}</span>`).join('');});
+/* focus rays: 36 wedges that fade out toward the rim */
+document.querySelectorAll('.rays').forEach(c=>{const g=c.getContext('2d'),R=c.width/2,n=36;g.fillStyle=`rgba(${c.dataset.c||'255,80,100'},${c.dataset.a||.78})`;g.beginPath();for(let i=0;i<n;i++){const a=i*2*Math.PI/n;g.moveTo(R,R);g.arc(R,R,R,a,a+Math.PI/n);}g.fill();const f=g.createRadialGradient(R,R,R*.3,R,R,R);f.addColorStop(0,'#000');f.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-in';g.fillStyle=f;g.fillRect(0,0,R*2,R*2);});
 
-/* ===== text (EN / TH) ===== */
+/* ===== text (EN / TH). Voice: one person speaking, polite and plain. Thai uses "ผม" ===== */
 const T={
- en:{nGames:'Games',gamesH:'Games',gamesP:'Roblox games I own or helped build.',ghP:'My next game, a pirate adventure in development. This clip shows its main menu and private server UI. Join the Discord for updates.',joinDiscord:'Join Discord',play:'Play on Roblox',visits:'Visits',watch:'Showcase',vidBy:'Video credit:',by:'by',nWork:'Work',nShop:'Services',nRules:'Rules',nContact:'Contact',hire:'Hire me',see:'See work',statNote:'Stats are just for fun.',
-  workH:'Featured Work',soonP:'New showcase in progress',workP:'Systems I built end to end, server and client. Tap a panel for details.',workNote:'Panels with drawn art are placeholders. Swap in real screenshots or videos later.',dlgNote:'A demo video goes in the picture above once the link is ready.',
-  shopH:'Services & Starting Prices',shopP:'Final price depends on scope. We agree on it before any work starts.',shopNote:'Sample prices, adjust as needed.',from:'from',buy:'Hire',
-  rulesH:'How I Work',rulesP:'Clear terms from day one, so both sides stay happy.',
-  contactP:'Tell me what you need, your budget and your deadline. I will send back a scope and a quote before we start.',copy:'Copy',copied:'Copied',nocopy:'Copy failed',open:'Open',contactNote:'Sample contacts, replace with real ones.',
-  all:'All',view:'View',stats:['Luau Scripting','Server / Anti-cheat','UI / UX','Delivery Speed']},
- th:{nGames:'เกม',gamesH:'เกมที่ทำ',gamesP:'เกมบน Roblox ที่เป็นเจ้าของ และที่เคยร่วมพัฒนา',ghP:'เกมใหม่ที่กำลังทำ แนวผจญภัยโจรสลัด คลิปนี้คือหน้าเมนูหลักและ UI เซิร์ฟส่วนตัว เข้า Discord เพื่อติดตามข่าว',joinDiscord:'เข้า Discord',play:'เล่นบน Roblox',visits:'ครั้งที่เข้าเล่น',watch:'ดูคลิป',vidBy:'เครดิตคลิป:',by:'โดย',nWork:'ผลงาน',nShop:'บริการ',nRules:'กติกา',nContact:'ติดต่อ',hire:'จ้างงาน',see:'ดูผลงาน',statNote:'ค่าสเตตัสเป็นลูกเล่นตัวอย่าง ปรับได้',
-  workH:'ผลงานเด่น',soonP:'กำลังเตรียมผลงานใหม่',workP:'ระบบที่เขียนเองทั้งฝั่ง server และ client กดที่ช่องเพื่อดูรายละเอียดงาน',workNote:'ช่องที่เป็นภาพวาดคือตัวอย่าง เปลี่ยนเป็นรูปหรือคลิปจริงได้ทีหลัง',dlgNote:'คลิปสาธิตจะใส่ตรงรูปด้านบนเมื่อมีลิงก์จริง',
-  shopH:'บริการ + ราคาเริ่มต้น',shopP:'ราคาสุดท้ายขึ้นกับขอบเขตงาน คุยรายละเอียดก่อนเริ่มเสมอ',shopNote:'ราคาเป็นตัวอย่าง ปรับตามจริงได้',from:'เริ่ม',buy:'จ้าง',
-  rulesH:'กติการับงาน',rulesP:'ตกลงกันชัดตั้งแต่ต้น สบายใจทั้งสองฝ่าย',
-  contactP:'ทักมาบอกว่าอยากได้ระบบอะไร งบเท่าไหร่ และอยากได้วันไหน แล้วจะสรุปขอบเขตกับราคาให้ก่อนเริ่มงาน',copy:'คัดลอก',copied:'คัดลอกแล้ว',nocopy:'คัดลอกไม่ได้',open:'เปิด',contactNote:'ช่องทางติดต่อเป็นตัวอย่าง เปลี่ยนเป็นของจริงได้',
-  all:'ทั้งหมด',view:'ดูงาน',stats:['Luau Scripting','Server / Anti-cheat','UI / UX','ความเร็วงาน']}
+ en:{nGames:'Games',gamesP:'Roblox games I own, and one I helped a team build.',ghP:'My next game is a pirate adventure, still in development. This clip shows the main menu and the private-server screen. Join the Discord to follow along.',joinDiscord:'Join Discord',play:'Play on Roblox',visits:'Visits',watch:'Showcase',vidBy:'Video credit:',by:'by',nWork:'Work',nShop:'Services',nRules:'Rules',nContact:'Contact',hire:'Hire me',
+  workH:'Featured Work',soonP:'A new showcase is on the way',shopP:'The final price depends on the scope. We agree on it before I start.',shopNote:'Starting prices are estimates. Ask me for an exact quote.',from:'from',buy:'Hire',
+  rulesP:'Clear terms from day one, so neither of us gets a surprise.',
+  contactP:'Tell me what you need, your budget and your deadline. I will reply with a scope and a quote before any work starts.',copy:'Copy',copied:'Copied',nocopy:'Copy failed',open:'Open',
+  nAbout:'About me',mAbout:'About me',nHome:'Home',khSel:'Select',khOk:'Open',
+  tAll:'visits across 4 games',tOwn:'3 games I own',tCon:'1 game I contributed to',asof:'Roblox data, 7 Dec 2026',
+  nSk:'Skills',nBw:'Behind the work',nTl:'Timeline',
+  aSub:'Roblox game developer: Luau scripting, UX/UI and server-side systems',
+  aLead:'Hello. I make Roblox games, from the scripts behind them to the screens players use.',
+  aP1:'The oldest game in this portfolio was created in July 2025. Today I own three games and have worked on a fourth as part of a team. Together, players have visited them {n} times.',
+  aP2:'Two things matter most to me. The first is server-side code that is hard to cheat, because players deserve a fair game. The second is a screen that is easy to use on both PC and mobile. I am building a new game called Grand Horizon, and I also take scripting work from other teams.',
+  aSee:'See the games',aPdf:'Save as PDF',webAt:'Online portfolio:',
+  idRole:'Role',idRoleV:'Scripter, UX/UI, programmer',idRb:'Roblox',idGames:'Games',idGamesV:'3 owned, 1 contributed',idVisits:'Total visits',idNow:'Building now',
+  skSub:'The skills I use to make games, and the tools behind them.',skHint:'Pick a skill to see which tools it uses.',uses:'Tools:',toolsH:'Tools',
+  bwSub:'Behind the work: the problem, the approach, and how it turned out.',cP:'Problem',cA:'Approach',cR:'Result',seeClip:'See the clip',
+  tlSub:'Timeline, by the date each game was created on Roblox, with the main challenge of each one.',learned:'Main challenge:',now:'Now',rOwn:'Owner',rCon:'Contributor',rDev:'In development',
+  aCt:'If you have a question about this portfolio or my games, any of these will reach me.'},
+ th:{nGames:'เกม',gamesP:'เกมบน Roblox ที่ผมเป็นเจ้าของ และเกมที่ได้ร่วมพัฒนากับทีม',ghP:'เกมถัดไปของผมเป็นแนวผจญภัยโจรสลัด ตอนนี้ยังอยู่ระหว่างพัฒนา คลิปนี้คือหน้าเมนูหลักกับหน้าเซิร์ฟส่วนตัว ติดตามความคืบหน้าได้ใน Discord',joinDiscord:'เข้า Discord',play:'เล่นบน Roblox',visits:'ครั้งที่เข้าเล่น',watch:'ดูคลิป',vidBy:'เครดิตคลิป:',by:'โดย',nWork:'ผลงาน',nShop:'บริการ',nRules:'กติกา',nContact:'ติดต่อ',hire:'จ้างงาน',
+  workH:'ผลงานเด่น',soonP:'กำลังเตรียมผลงานชุดใหม่',shopP:'ราคาสุดท้ายขึ้นกับขอบเขตงาน เราจะตกลงกันให้ชัดก่อนเริ่มทุกครั้ง',shopNote:'ราคาเริ่มต้นเป็นราคาโดยประมาณ สอบถามราคาจริงได้ก่อนเริ่มงาน',from:'เริ่ม',buy:'จ้าง',
+  rulesP:'ตกลงกันให้ชัดตั้งแต่วันแรก จะได้สบายใจทั้งสองฝ่าย',
+  contactP:'บอกผมได้เลยว่าอยากได้ระบบแบบไหน งบประมาณเท่าไร และต้องการเมื่อไร ผมจะสรุปขอบเขตงานกับราคาให้ก่อนเริ่มทุกครั้ง',copy:'คัดลอก',copied:'คัดลอกแล้ว',nocopy:'คัดลอกไม่ได้',open:'เปิด',
+  nAbout:'เกี่ยวกับ',mAbout:'แนะนำตัว',nHome:'หน้าหลัก',khSel:'เลือก',khOk:'เปิด',
+  tAll:'ครั้งที่เข้าเล่น รวม 4 เกม',tOwn:'3 เกมที่เป็นเจ้าของ',tCon:'1 เกมที่ร่วมพัฒนา',asof:'ข้อมูลจาก Roblox วันที่ 7 ธ.ค. 2569',
+  nSk:'ทักษะ',nBw:'เบื้องหลัง',nTl:'ไทม์ไลน์',
+  aSub:'นักพัฒนาเกมบน Roblox: สคริปต์ Luau, UX/UI และระบบฝั่ง server',
+  aLead:'สวัสดีครับ ผมทำเกมบน Roblox ตั้งแต่เขียนสคริปต์ไปจนถึงออกแบบหน้าจอ',
+  aP1:'เกมแรกในพอร์ตนี้ผมเริ่มสร้างเมื่อเดือนกรกฎาคม 2568 ถึงวันนี้มีเกมที่ผมเป็นเจ้าของ 3 เกม และอีก 1 เกมที่ได้เข้าไปร่วมพัฒนากับทีม รวมแล้วมีผู้เข้าเล่น {n} ครั้ง',
+  aP2:'เรื่องที่ผมใส่ใจเป็นพิเศษมีสองเรื่อง เรื่องแรกคือระบบฝั่ง server ที่โกงได้ยาก เพราะผู้เล่นควรได้เล่นเกมที่ยุติธรรม เรื่องที่สองคือหน้าจอที่ใช้ง่ายทั้งบน PC และมือถือ ตอนนี้ผมกำลังพัฒนาเกมใหม่ชื่อ Grand Horizon และรับงานเขียนสคริปต์ให้ทีมอื่นควบคู่กันไป',
+  aSee:'ดูเกมที่ทำ',aPdf:'บันทึกเป็น PDF',webAt:'พอร์ตออนไลน์:',
+  idRole:'บทบาท',idRoleV:'สคริปต์, UX/UI, เขียนโปรแกรม',idRb:'Roblox',idGames:'เกม',idGamesV:'เจ้าของ 3, ร่วมพัฒนา 1',idVisits:'ยอดเข้าเล่นรวม',idNow:'กำลังพัฒนา',
+  skSub:'ทักษะที่ผมใช้ทำเกม และเครื่องมือที่อยู่เบื้องหลัง',skHint:'เลือกทักษะเพื่อดูว่าใช้เครื่องมือไหน',uses:'เครื่องมือ:',toolsH:'เครื่องมือ',
+  bwSub:'เบื้องหลังผลงาน: โจทย์คืออะไร แก้อย่างไร และได้ผลอย่างไร',cP:'โจทย์',cA:'วิธีทำ',cR:'ผลที่ได้',seeClip:'ดูคลิป',
+  tlSub:'ไทม์ไลน์ เรียงตามวันที่สร้างเกมบน Roblox พร้อมโจทย์หลักของแต่ละเกม',learned:'โจทย์หลัก:',now:'ตอนนี้',rOwn:'เจ้าของ',rCon:'ร่วมพัฒนา',rDev:'กำลังพัฒนา',
+  aCt:'มีคำถามเกี่ยวกับพอร์ตหรือเกมที่ผมทำ ติดต่อได้ทุกช่องทางนี้'}
 };
-let lang='en';
-try{const v=localStorage.getItem('afo-lang');if(v==='en'||v==='th')lang=v;else if((navigator.language||'').startsWith('th'))lang='th';}catch(e){if((navigator.language||'').startsWith('th'))lang='th';}
+let lang='en',stored=false;
+try{const v=localStorage.getItem('afo-lang');if(v==='en'||v==='th'){lang=v;stored=true;}}catch(e){}
+if(!stored&&((navigator.language||'').startsWith('th')||/^#about/.test(location.hash)))lang='th';
 
-if(reduce){const v=document.getElementById('ghv');v.removeAttribute('autoplay');v.pause();v.controls=true;}
+if(reduce){const v=$('ghv');v.removeAttribute('autoplay');v.pause();v.controls=true;}
 
 /* ===== data ===== */
-const icon=p=>`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">${p}</svg>`;
 const shop=[
-  {ic:icon('<path d="M8 12 L2 20 L8 28 M32 12 L38 20 L32 28 M24 8 L16 32" stroke="#fff" stroke-width="4" fill="none"/>'),thb:'500',usd:'15',en:{t:'Roblox Script',li:['Shop / Inventory','Quests / Dailies','DataStore saving']},th:{t:'Roblox Script',li:['Shop / Inventory','Quest / Daily','DataStore เซฟข้อมูล']}},
-  {ic:icon('<path d="M6 34 L30 10 M30 4 L36 10 M34 34 L10 10 M4 10 L10 4" stroke="#fff" stroke-width="4"/>'),thb:'1,500',usd:'45',en:{t:'Combat Systems',li:['Server-checked hitboxes','Turn-based or melee','Basic anti-cheat']},th:{t:'ระบบต่อสู้',li:['Hitbox ตรวจที่ server','Turn-based / Melee','กันโกงพื้นฐาน']}},
-  {ic:icon('<rect x="5" y="7" width="30" height="26" fill="none" stroke="#fff" stroke-width="4"/><path d="M5 15 H35" stroke="#fff" stroke-width="4"/>'),thb:'800',usd:'25',en:{t:'UX / UI',li:['HUD, menus, shops','Mobile ready','UI animation']},th:{t:'UX / UI',li:['HUD, เมนู, ร้านค้า','รองรับมือถือ','แอนิเมชัน UI']}},
-  {ic:icon('<path d="M6 10 H34 V30 H6Z M10 18 L15 22 L10 26 M18 27 H26" stroke="#fff" stroke-width="3.5" fill="none"/>'),thb:'500',usd:'15',en:{t:'General Programming',li:['Scripts / automation','Discord bots','Small tools']},th:{t:'Programming ทั่วไป',li:['Script / Automation','Discord Bot','เครื่องมือเล็ก ๆ']}}
+  {thb:'500',usd:'15',en:{t:'Roblox Script',li:['Shop / Inventory','Quests / Dailies','DataStore saving']},th:{t:'Roblox Script',li:['Shop / Inventory','Quest / Daily','DataStore เซฟข้อมูล']}},
+  {thb:'1,500',usd:'45',en:{t:'Combat Systems',li:['Server-checked hitboxes','Turn-based or melee','Basic anti-cheat']},th:{t:'ระบบต่อสู้',li:['Hitbox ตรวจที่ server','Turn-based / Melee','กันโกงพื้นฐาน']}},
+  {thb:'800',usd:'25',en:{t:'UX / UI',li:['HUD, menus, shops','Mobile ready','UI animation']},th:{t:'UX / UI',li:['HUD, เมนู, ร้านค้า','รองรับมือถือ','แอนิเมชัน UI']}},
+  {thb:'500',usd:'15',en:{t:'General Programming',li:['Scripts / automation','Discord bots','Small tools']},th:{t:'Programming ทั่วไป',li:['Script / Automation','Discord Bot','เครื่องมือเล็ก ๆ']}}
 ];
 const rules={
-  en:[['Deposit first','Work starts once the agreed deposit is in.'],['Progress videos','You get a video at every milestone.'],['Files on full payment','The .rbxl and all source code ship when paid in full.'],['7-day bug fixes','Free fixes for bugs from my own code after delivery.'],['Extras cost extra','Features outside the agreed scope are quoted separately.'],['Installments OK','Pay per milestone. No payment, work pauses.']],
-  th:[['มัดจำก่อนเริ่ม','เริ่มงานหลังได้รับมัดจำตามที่ตกลงกัน'],['ส่งคลิปทุกช่วง','ระหว่างทำส่งคลิปความคืบหน้าให้ดูทุกช่วงงาน'],['ส่งไฟล์เมื่อจ่ายครบ','ไฟล์ .rbxl และโค้ดทั้งหมดส่งเมื่อชำระครบ'],['แก้บั๊กฟรี 7 วัน','เฉพาะบั๊กที่เกิดจากโค้ดของเรา หลังส่งงาน'],['งานเพิ่มคิดแยก','ฟีเจอร์นอกขอบเขตที่ตกลงไว้ คิดราคาเพิ่ม'],['ทยอยจ่ายได้','แบ่งงวดตามช่วงงาน งวดไม่มา งานพักไว้ก่อน']]
+  en:[['Deposit first','I start once the agreed deposit is in.'],['Progress videos','You get a video from me at every milestone.'],['Files on full payment','The .rbxl and all source code are yours once the job is paid in full.'],['7-day bug fixes','If a bug comes from my own code, I fix it free for 7 days after delivery.'],['Extras cost extra','Anything outside the agreed scope gets its own quote first.'],['Installments OK','You can pay per milestone. If a payment is late, the work pauses until it arrives.']],
+  th:[['มัดจำก่อนเริ่ม','ผมเริ่มงานหลังได้รับมัดจำตามที่ตกลงกัน'],['ส่งคลิปทุกช่วง','ระหว่างทำ ผมส่งคลิปความคืบหน้าให้ดูทุกช่วงงาน'],['ส่งไฟล์เมื่อชำระครบ','ไฟล์ .rbxl และโค้ดทั้งหมดส่งให้เมื่อชำระครบ'],['แก้บั๊กฟรี 7 วัน','หลังส่งงาน ถ้าเจอบั๊กที่มาจากโค้ดของผม แก้ให้ฟรีภายใน 7 วัน'],['งานเพิ่มคิดแยก','ฟีเจอร์ที่อยู่นอกขอบเขตที่ตกลงไว้ ผมจะเสนอราคาแยกให้ก่อน'],['แบ่งชำระได้','แบ่งชำระตามช่วงงานได้ ถ้างวดไหนยังไม่ชำระ งานจะพักไว้ก่อน']]
 };
-const ways=[{l:'Discord',v:'aforatom',copy:true},{l:'Facebook',v:'Aforatoms',href:'https://www.facebook.com/profile.php?id=61594278508450'},{l:'Roblox',v:'Atom',href:'https://www.roblox.com/users/9690812077/profile'}];
+const ways=[{l:'Discord',v:'aforatom',copy:true},{l:'Facebook',v:'Aforatoms',href:'https://www.facebook.com/profile.php?id=61594278508450'},{l:'Roblox',v:'Atom',href:'https://www.roblox.com/users/9690812077/profile'}]; /* the address itself is printed under each row on paper */
+/* visits and creation dates read from each game's Roblox page on 7 Dec 2026. f = what the game is, l = its main challenge */
 const games=[
-  {n:'Cheap Sea',visits:61334,role:'owner',by:'Cheap Product Studios',url:'https://www.roblox.com/games/127803022606876/Cheap-Sea',cv:`<img src="cheapsea.jpg" alt="Cheap Sea icon">`,en:'One Piece style sea adventure. Collect swords and fighting specs.',th:'ผจญภัยทะเลแนว One Piece สะสมดาบและสไตล์ต่อสู้',yt:{v:'https://www.youtube.com/watch?v=D_Q_IsghFe4',ch:'Yahiko Doidao',cu:'https://www.youtube.com/@yahikodoidao999'}},
-  {n:'Any Piece',visits:97186,role:'owner',by:'Fxeis Studio',url:'https://www.roblox.com/games/123051791311686/Any-Piece',cv:`<img src="anypiece.jpg" alt="Any Piece icon">`,en:'One Piece inspired action for PC and mobile. Farm levels to unlock new weapons.',th:'แนว One Piece เล่นได้ทั้ง PC และมือถือ ฟาร์มเลเวลเพื่อปลดอาวุธใหม่',yt:{v:'https://www.youtube.com/watch?v=o5s9e1ofbzw',ch:'Yahiko Doidao',cu:'https://www.youtube.com/@yahikodoidao999'}},
-  {n:'Atom Piece',visits:97975,role:'owner',by:'Physics Coperation',url:'https://www.roblox.com/games/138576003566640/Atom-piece',cv:`<img src="atom.jpg" alt="Atom Piece icon">`,en:'Meme One Piece game with a trade system. Explore every island on PC or mobile.',th:'เกมแนว One Piece สายมีม มีระบบเทรด สำรวจทุกเกาะ เล่นได้ทั้ง PC และมือถือ',yt:{v:'https://www.youtube.com/watch?v=w2mOWfGoRpk',ch:'MK',cu:'https://www.youtube.com/@mk._here'}},
-  {n:'Potential Piece',visits:732372,role:'contrib',by:'A Potential Group',url:'https://www.roblox.com/games/82121248818094/Potential-Piece',cv:`<img src="potential.jpg" alt="Potential Piece icon">`,en:'One Piece style game with devil fruits and a level cap of 400.',th:'เกมแนว One Piece มีผลปีศาจ เลเวลตันที่ 400',yt:{v:'https://www.youtube.com/watch?v=OTHg_wKCXo4',ch:'jrney',cu:'https://www.youtube.com/@jrn3y'}}
+  {n:'Cheap Sea',visits:61334,made:[2025,8,22],role:'owner',by:'Cheap Product Studios',url:'https://www.roblox.com/games/127803022606876/Cheap-Sea',img:'cheapsea.jpg',yt:{v:'https://www.youtube.com/watch?v=D_Q_IsghFe4',ch:'Yahiko Doidao',cu:'https://www.youtube.com/@yahikodoidao999'},
+   en:{f:'Sea adventure where players collect swords and fighting styles.',l:'A collection system with many swords and fighting styles.'},th:{f:'เกมผจญภัยทางทะเล ผู้เล่นสะสมดาบและสไตล์ต่อสู้',l:'ระบบสะสมที่มีดาบและสไตล์ต่อสู้หลายแบบ'}},
+  {n:'Any Piece',visits:97186,made:[2025,7,5],role:'owner',by:'Fxeis Studio',url:'https://www.roblox.com/games/123051791311686/Any-Piece',img:'anypiece.jpg',yt:{v:'https://www.youtube.com/watch?v=o5s9e1ofbzw',ch:'Yahiko Doidao',cu:'https://www.youtube.com/@yahikodoidao999'},
+   en:{f:'One Piece inspired action game for PC and mobile.',l:'It has to play well with a mouse, a keyboard and a touch screen.'},th:{f:'เกมแอ็กชันแนว One Piece เล่นได้ทั้งบน PC และมือถือ',l:'ต้องเล่นได้ดีทั้งกับเมาส์ คีย์บอร์ด และจอสัมผัส'}},
+  {n:'Atom Piece',visits:97975,made:[2025,10,14],role:'owner',by:'Physics Coperation',url:'https://www.roblox.com/games/138576003566640/Atom-piece',img:'atom.jpg',yt:{v:'https://www.youtube.com/watch?v=w2mOWfGoRpk',ch:'MK',cu:'https://www.youtube.com/@mk._here'},
+   en:{f:'Meme-style One Piece game with player-to-player trading.',l:'Trading between players, where an item must never vanish or be duplicated.'},th:{f:'เกมแนว One Piece สายมีม มีระบบเทรดระหว่างผู้เล่น',l:'ระบบเทรดระหว่างผู้เล่น ที่ไอเทมต้องไม่หายและไม่ถูกทำซ้ำ'}},
+  {n:'Potential Piece',visits:732406,made:[2026,6,2],role:'contrib',by:'A Potential Group',url:'https://www.roblox.com/games/82121248818094/Potential-Piece',img:'potential.jpg',yt:{v:'https://www.youtube.com/watch?v=OTHg_wKCXo4',ch:'jrney',cu:'https://www.youtube.com/@jrn3y'},
+   en:{f:'Built with A Potential Group. Devil fruits and a level cap of 400.',l:'Working inside a team, on the most visited game in this portfolio.'},th:{f:'ร่วมพัฒนากับ A Potential Group เกมนี้มีผลปีศาจ และเลเวลสูงสุด 400',l:'การทำงานร่วมกับทีม ในเกมที่มียอดเข้าเล่นสูงที่สุดในพอร์ตนี้'}}
+];
+const N=n=>n.toLocaleString('en-US'),sum=f=>games.filter(f).reduce((a,g)=>a+g.visits,0),total=sum(()=>true),own=sum(g=>g.role==='owner'),con=total-own;
+const ord=g=>g.made[0]*1e4+g.made[1]*100+g.made[2];
+const line=[...games].sort((a,b)=>ord(a)-ord(b)).concat({n:'Grand Horizon',now:true,img:'menu.jpg',
+  en:{f:'Pirate adventure in development. Its main menu and private-server UI are on video.',l:'Project rules set before the code: the server decides, and a test must leave player data unchanged.'},
+  th:{f:'เกมผจญภัยโจรสลัดที่ผมกำลังพัฒนา มีคลิปหน้าเมนูหลักและหน้าเซิร์ฟส่วนตัวแล้ว',l:'ตั้งกติกาของโปรเจกต์ไว้ก่อนเขียนโค้ด คือให้ server เป็นคนตัดสิน และทดสอบแล้วข้อมูลผู้เล่นต้องไม่เปลี่ยน'}});
+const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],th:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.']};
+const tools=['Roblox Studio','Luau','DataStore','BridgeNet2','Rojo','Git + GitHub Desktop'];
+const skills=[
+  {tools:[0,1,2],en:{t:'Gameplay scripting',li:['Shops and inventories','Quests and daily rewards','Saving player data with DataStore']},th:{t:'สคริปต์เกมเพลย์',li:['ร้านค้าและกระเป๋าไอเทม','เควสและรางวัลรายวัน','เซฟข้อมูลผู้เล่นด้วย DataStore']}},
+  {tools:[0,1,3],en:{t:'Combat and networking',li:['Hitboxes checked on the server','Turn-based and melee combat','One network layer for every request']},th:{t:'ต่อสู้และเครือข่าย',li:['Hitbox ที่ตรวจฝั่ง server','ระบบต่อสู้แบบเทิร์นและระยะประชิด','ทุกคำสั่งผ่านช่องทางเครือข่ายเดียว']}},
+  {tools:[0,1],en:{t:'UX / UI',li:['HUD, menus and shop screens','Layouts that work on PC and mobile','UI animation']},th:{t:'UX / UI',li:['HUD เมนู และหน้าร้านค้า','เลย์เอาต์ที่ใช้ได้ทั้ง PC และมือถือ','แอนิเมชันของ UI']}},
+  {tools:[4,5],en:{t:'Tooling and workflow',li:['Scripts synced to files with Rojo','Change history kept with Git','Compile check before every save']},th:{t:'เครื่องมือและวิธีทำงาน',li:['ซิงก์สคริปต์ออกเป็นไฟล์ด้วย Rojo','เก็บประวัติการแก้ด้วย Git','ตรวจ compile ก่อนเซฟทุกครั้ง']}}
+];
+/* case notes: rules the project runs on, and what the Grand Horizon clip itself shows */
+const cases=[
+  {pj:'Grand Horizon',flow:{en:['Player','BridgeNet2','Server check','Game state'],th:['ผู้เล่น','BridgeNet2','Server ตรวจ','สถานะเกม']},
+   en:{t:'The server decides',p:'An online game is easy to cheat when it trusts whatever a player\'s device sends it, whether that is damage, position or money.',a:'So I set one rule for the whole project. Every request from a player goes through a single channel, BridgeNet2, and the server checks it again before anything happens. A new channel is opened only when there is no other way.',r:'With one place to check, it is clear where to look when a bug appears, and adding a new system is simpler.'},
+   th:{t:'Server เป็นคนตัดสิน',p:'เกมออนไลน์โกงได้ง่ายมาก ถ้าเกมเชื่อทุกอย่างที่เครื่องของผู้เล่นส่งมา ไม่ว่าจะเป็นดาเมจ ตำแหน่ง หรือจำนวนเงิน',a:'ผมจึงตั้งกติกาให้ทั้งโปรเจกต์ว่า คำสั่งทุกอย่างจากผู้เล่นต้องผ่านช่องทางเดียวคือ BridgeNet2 และ server ต้องตรวจซ้ำก่อนลงมือทำเสมอ จะไม่เปิดช่องทางใหม่ถ้าไม่จำเป็นจริง ๆ',r:'จุดที่ต้องตรวจเหลือที่เดียว เมื่อเกิดบั๊กจึงรู้ว่าต้องไปดูตรงไหน และเพิ่มระบบใหม่ได้ง่ายขึ้น'}},
+  {pj:'Grand Horizon',flow:{en:['Snapshot','Play test','Restore','Diff = 0'],th:['เก็บสำเนา','ทดสอบ','คืนค่า','ต่าง = 0']},
+   en:{t:'Player data must not break',p:'A save file holds hours of a player\'s time. Yet every test of a new system could overwrite or corrupt it.',a:'My rule for testing: before Play is pressed, every saved value of the test account is copied. After the test the copy is restored and the values are compared one by one. The test passes only if nothing differs.',r:'Testing can happen often without fear of a broken save, and it shows right away when a new system touches data it should not.'},
+   th:{t:'ข้อมูลผู้เล่นห้ามพัง',p:'ข้อมูลเซฟคือสิ่งที่ผู้เล่นใช้เวลาสะสมมานาน แต่ทุกครั้งที่ทดสอบระบบใหม่ ก็มีโอกาสที่ข้อมูลนั้นจะถูกเขียนทับหรือเพี้ยนไป',a:'ผมตั้งกติกาการทดสอบไว้ว่า ก่อนกด Play ต้องเก็บสำเนาค่าทั้งหมดของบัญชีทดสอบไว้ก่อน ทดสอบเสร็จแล้วคืนค่าเดิม จากนั้นเทียบทีละค่า ต้องไม่มีค่าไหนต่างจากเดิมเลยจึงจะถือว่าผ่าน',r:'ทดสอบได้บ่อยโดยไม่ต้องกลัวว่าเซฟจะพัง และรู้ได้ทันทีถ้าระบบใหม่ไปแตะข้อมูลที่ไม่ควรแตะ'}},
+  {pj:'Grand Horizon',img:'menu.jpg',href:'#games',
+   en:{alt:'Grand Horizon main menu',t:'Main menu and private servers',p:'The first screen has to take a player everywhere they need to go: into the game, to the credits, to a private server and to the update log.',a:'The main menu keeps four buttons on the left: Play, Credit, Private Server / Join and Update Log. On the private-server screen a player can generate a code to share with a friend, or join with a code or a friend\'s name.',r:'The clip on the games page shows the main menu, the private-server screen and the update log at work.'},
+   th:{alt:'เมนูหลักของ Grand Horizon',t:'เมนูหลักและเซิร์ฟส่วนตัว',p:'หน้าแรกของเกมต้องพาผู้เล่นไปได้ครบทุกที่ ทั้งเข้าเล่น ดูเครดิต เปิดเซิร์ฟส่วนตัว และอ่านบันทึกอัปเดต',a:'เมนูหลักมีปุ่ม 4 ปุ่มเรียงอยู่ด้านซ้าย คือ Play, Credit, Private Server / Join และ Update Log ในหน้าเซิร์ฟส่วนตัว ผู้เล่นสร้างรหัสแล้วส่งให้เพื่อนได้ หรือจะกรอกรหัสหรือชื่อเพื่อนเพื่อเข้าร่วมก็ได้',r:'คลิปในหน้าเกมแสดงการทำงานจริงของทั้งเมนูหลัก หน้าเซิร์ฟส่วนตัว และหน้าบันทึกอัปเดต'}}
 ];
 
-
-/* ===== render ===== */
-const $=id=>document.getElementById(id);
-
 /* ===== motion ===== */
-const mqw=['Fast work','Clean systems','No scams','Server authoritative','Mobile ready','Progress videos'].map(w=>`<span>${w}</span>`).join('');
+const mqw=['Fast work','Clean systems','No scams','Server authoritative','Mobile ready','Progress videos',N(total)+' visits'].map(w=>`<span>${w}</span>`).join('');
 $('mq').innerHTML=mqw+mqw+mqw+mqw;
-const count=b=>{const v=+b.dataset.v,t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/900),q=1-(1-p)**3;b.textContent=(v*q/1000).toFixed(1)+'K';if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
-const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rio.unobserve(e.target);e.target.classList.add('in');const b=e.target.querySelector('[data-v]');if(b&&!reduce)count(b);}),{rootMargin:'0px 0px -6% 0px'});
-const watch=()=>document.querySelectorAll('.rv:not(.in),.wp:not(.in),.rz:not(.in)').forEach(el=>rio.observe(el));
+const count=b=>{const v=+b.dataset.v,full=b.dataset.f==='n',t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/(full?1300:900)),q=1-(1-p)**3;b.textContent=full?N(Math.round(v*q)):(v*q/1000).toFixed(1)+'K';if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rio.unobserve(e.target);e.target.classList.add('in');if(!reduce)e.target.querySelectorAll('[data-v]').forEach(count);}),{rootMargin:'0px 0px -6% 0px'});
+let ready=false;
+const watch=()=>{if(ready)document.querySelectorAll('.rv:not(.in),.wp:not(.in),.rz:not(.in)').forEach(el=>rio.observe(el));};
 const secs=[...document.querySelectorAll('main section')],navA=[...document.querySelectorAll('.keys a')];
 const lio=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('live',e.isIntersecting);if(e.target.id==='games'&&!reduce){const v=$('ghv');if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}}));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navA.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>{lio.observe(x);cio.observe(x);});
-if(!reduce)setTimeout(()=>{if(document.hidden)return;const a=[];let l=0;const f=t=>{if(l)a.push(t-l);l=t;if(a.length<45)requestAnimationFrame(f);else{a.sort((x,y)=>x-y);if(a[22]>26)document.documentElement.classList.add('lite');}};requestAnimationFrame(f);},2500);
-const wipe=$('wipe');
+if(!reduce)setTimeout(()=>{if(document.hidden)return;const a=[];let l=0;const f=t=>{if(l)a.push(t-l);l=t;if(a.length<45)requestAnimationFrame(f);else{a.sort((x,y)=>x-y);if(a[22]>26)root.classList.add('lite');}};requestAnimationFrame(f);},3200);
+
+/* ===== two views in one file: home (the menu) and about (the dossier). Any hash that points inside #about opens it.
+   A view change goes through location.hash, so Back works and a copied link reopens the same view ===== */
+const home=$('home'),abt=$('about'),swap=$('swap'),wipe=$('wipe');
+let view='home';
+const show=v=>{view=v;home.hidden=v!=='home';abt.hidden=v!=='about';document.body.classList.toggle('about',v==='about');swap.setAttribute('href',v==='about'?'#top':'#about');swap.textContent=T[lang][v==='about'?'nHome':'nAbout'];document.title=v==='about'?'About Aforatoms':'Aforatoms Portfolio';};
+const target=h=>h&&h.length>1?document.getElementById(h.slice(1)):null;
+const jump=(el,h,push)=>{const v=abt.contains(el)?'about':'home',sw=v!==view;if(sw)show(v);if(el===abt||el.id==='top'||el.id==='about-me')scrollTo({top:0,behavior:'instant'});else el.scrollIntoView({behavior:'instant',block:'start'});if(push)try{if(sw)location.hash=h;else history.replaceState(null,'',h);}catch(err){}};
 wipe.addEventListener('animationend',()=>wipe.classList.remove('go'));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||reduce)return;const h=a.getAttribute('href'),el=document.querySelector(h);if(!el)return;e.preventDefault();wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(()=>{el.scrollIntoView({behavior:'instant',block:'start'});try{history.replaceState(null,'',h);}catch(err){}},350);});
-if(!reduce&&matchMedia('(hover:hover)').matches){const hero=$('top'),cut=hero.querySelector('.cut');let tx=0,ty=0,x=0,y=0,raf=0;const tick=()=>{x+=(tx-x)*.09;y+=(ty-y)*.09;cut.style.translate=x.toFixed(2)+'px '+y.toFixed(2)+'px';raf=Math.abs(tx-x)+Math.abs(ty-y)>.05?requestAnimationFrame(tick):0;};const go=()=>{if(!raf)raf=requestAnimationFrame(tick);};hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-28;ty=((e.clientY-r.top)/r.height-.5)*-18;go();});hero.addEventListener('pointerleave',()=>{tx=ty=0;go();});}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href'),el=target(h);if(!el)return;e.preventDefault();if(reduce){jump(el,h,true);return;}wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');setTimeout(()=>jump(el,h,true),350);});
+addEventListener('hashchange',()=>{const el=target(location.hash)||$('top');if(abt.contains(el)!==(view==='about'))jump(el,'',false);});
+show('home');
+
+/* ===== selection shard: hover, focus or arrow keys move one block between the rows of a menu ===== */
+const menus=[];
+const mkMenu=(wrap,sel,onPick)=>{
+  const shard=wrap.querySelector('.shard');let items=[],cur=0;
+  const place=()=>{const a=items[cur];if(!a)return;const li=a.parentNode,s=shard.style;s.setProperty('--sx',li.offsetLeft+'px');s.setProperty('--sy',li.offsetTop+'px');s.setProperty('--sw',li.offsetWidth+'px');s.setProperty('--sh',li.offsetHeight+'px');s.setProperty('--sr',li.style.getPropertyValue('--r')||'0deg');};
+  const pick=i=>{cur=i;items.forEach((x,j)=>x.classList.toggle('sel',j===i));place();if(onPick)onPick(i);};
+  const at=e=>items.indexOf(e.target.closest&&e.target.closest(sel));
+  wrap.addEventListener('pointerover',e=>{const i=at(e);if(i>=0&&i!==cur&&e.pointerType!=='touch')pick(i);});
+  wrap.addEventListener('focusin',e=>{const i=at(e);if(i>=0&&i!==cur)pick(i);});
+  wrap.addEventListener('click',e=>{const i=at(e);if(i>=0&&i!==cur)pick(i);});
+  new ResizeObserver(place).observe(wrap);
+  const m={scan:()=>{items=[...wrap.querySelectorAll(sel)];pick(Math.min(cur,items.length-1));},get cur(){return cur;},get items(){return items;}};
+  menus.push(m);return m;
+};
+const hmw=$('hmw'),hero=mkMenu(hmw,'a');
+let skI=0;
+const skMenu=mkMenu($('skw'),'.skb',i=>{skI=i;document.querySelectorAll('#skd .skp').forEach((p,j)=>p.classList.toggle('on',j===i));document.querySelectorAll('#tools li').forEach((li,k)=>li.classList.toggle('lit',skills[i].tools.includes(k)));document.querySelectorAll('#skl .skb').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>menus.forEach(m=>m.scan()));
+
+/* ===== pointer: the art leans away from the cursor, and a soft light follows it across each band ===== */
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const top=$('top'),cut=top.querySelector('.cut'),bst=top.querySelector('.bst');let tx=0,ty=0,x=0,y=0,raf=0;
+  const tick=()=>{x+=(tx-x)*.09;y+=(ty-y)*.09;cut.style.translate=x.toFixed(2)+'px '+y.toFixed(2)+'px';bst.style.translate=(x*.4).toFixed(2)+'px '+(y*.4).toFixed(2)+'px';raf=Math.abs(tx-x)+Math.abs(ty-y)>.05?requestAnimationFrame(tick):0;};
+  const go=()=>{if(!raf)raf=requestAnimationFrame(tick);};
+  top.addEventListener('pointermove',e=>{const r=top.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-28;ty=((e.clientY-r.top)/r.height-.5)*-18;go();});
+  top.addEventListener('pointerleave',()=>{tx=ty=0;go();});
+  const spot=document.createElement('i');spot.className='spot';
+  let band=null,sx=0,sy=0,gx=0,gy=0,sraf=0;
+  const stick=()=>{sx+=(gx-sx)*.2;sy+=(gy-sy)*.2;spot.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;sraf=Math.abs(gx-sx)+Math.abs(gy-sy)>.4?requestAnimationFrame(stick):0;};
+  document.querySelector('main').addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;const b=e.target.closest('.band');if(!b)return;
+    const r=b.getBoundingClientRect();gx=e.clientX-r.left;gy=e.clientY-r.top;
+    if(b!==band){band=b;if(!b._lw){b._lw=document.createElement('div');b._lw.className='lw';b.prepend(b._lw);}b._lw.appendChild(spot);sx=gx;sy=gy;}
+    if(!sraf)sraf=requestAnimationFrame(stick);
+  },{passive:true});
+}
+
+/* ===== keyboard: the hero list works like a game menu. Up and Down move, Enter opens. At either end the keys go back to scrolling ===== */
+addEventListener('keydown',e=>{
+  if(view!=='home'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const ae=document.activeElement,inM=hero.items.includes(ae);
+  if(!inM&&!(ae===document.body&&scrollY<140))return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){const n=hero.cur+(e.key==='ArrowDown'?1:-1);if(n<0||n>=hero.items.length)return;e.preventDefault();hero.items[n].focus({preventScroll:true});play('hover',n);}
+  else if(e.key==='Enter'&&!inM){e.preventDefault();hero.items[hero.cur].click();}
+});
+
+/* ===== opening card, then the hero makes its entrance ===== */
+const intro=$('intro');let started=false;
+const start=()=>{if(started)return;started=true;root.classList.add('go');ready=true;watch();setTimeout(()=>hmw.classList.add('on'),reduce?0:750);};
+const endIntro=()=>{intro.remove();start();};
+if(reduce||root.classList.contains('noin')||!root.classList.contains('js'))endIntro();
+else{try{sessionStorage.setItem('afo-in','1');}catch(e){}setTimeout(start,1250);setTimeout(endIntro,1900);intro.addEventListener('pointerdown',endIntro,{once:true});addEventListener('keydown',endIntro,{once:true});}
+$('skw').classList.add('on');
 
 /*MUSIC-START*/
 const noiseOf=ac=>{if(!ac._nz){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;ac._nz=b;}return ac._nz;};
@@ -439,14 +864,16 @@ const sfx={
   click:()=>{const t=AC.currentTime;tone(AC,sfxBus,t,'square',330,110,.12,.12);tone(AC,sfxBus,t+.05,'triangle',1174.66,0,.14,.14);hiss(AC,sfxBus,t,'bandpass',1800,0,1,.06,.12);},
   swoosh:()=>{const t=AC.currentTime;hiss(AC,sfxBus,t,'bandpass',300,4200,1.4,.42,.3);tone(AC,sfxBus,t,'sine',160,50,.3,.22);tone(AC,sfxBus,t+.3,'triangle',880,0,.16,.1);}
 };
-const play=(n,i,queue)=>{if(sfxOn&&AC&&(queue||AC.state==='running'))try{sfx[n](i);}catch(e){}};
-const pump=()=>{while(mus&&mus.next<AC.currentTime+1.3){mus.m.bar(mus.next,mus.n++);mus.next+=mus.m.len;}};
+const play=(n,i,queue)=>{if(sfxOn&&AC&&(queue||AC.state==="running"))try{sfx[n](i);}catch(e){}};
+/* each bass drum also kicks the page (body.bt for a blink), timed off the same audio clock */
+const beat=t=>setTimeout(()=>{if(!mus)return;document.body.classList.add('bt');setTimeout(()=>document.body.classList.remove('bt'),110);},Math.max(0,(t-AC.currentTime)*1000));
+const pump=()=>{while(mus&&mus.next<AC.currentTime+1.3){const t0=mus.next,S=mus.m.len/16;mus.m.bar(t0,mus.n++);if(!reduce)[0,7,10].forEach(k=>beat(t0+k*S+(k%2?S*.16:0)));mus.next+=mus.m.len;}};
 const bBgm=$('bgm'),bSfx=$('sfx');
 bSfx.setAttribute('aria-pressed',sfxOn);
 bBgm.addEventListener('click',()=>{
   if(mus){clearInterval(mus.timer);mus.m.stop();mus=null;}
   else if(audio()){const m=mkMusic(AC,AC.destination),t=AC.currentTime;m.out.gain.setValueAtTime(.0001,t);m.out.gain.exponentialRampToValueAtTime(.4,t+.7);mus={m,n:0,next:t+.15,timer:setInterval(pump,200)};pump();}
-  bBgm.setAttribute('aria-pressed',!!mus);
+  bBgm.setAttribute('aria-pressed',!!mus);document.body.classList.toggle('mus',!!mus);
 });
 bSfx.addEventListener('click',()=>{sfxOn=!sfxOn;try{localStorage.setItem('afo-sfx',sfxOn?'1':'0');}catch(e){}if(sfxOn)audio();bSfx.setAttribute('aria-pressed',sfxOn);});
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(sfxOn||mus)audio();},{passive:true}));
@@ -454,20 +881,36 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidd
 let lastH=null;
 addEventListener('pointerover',e=>{if(e.pointerType==='touch'||!e.target.closest)return;const el=e.target.closest('a,button');if(el===lastH)return;lastH=el;if(!el)return;const li=el.closest('li,.row,.item,.way')||el;play('hover',[...li.parentNode.children].indexOf(li));});
 addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('a,button');if(el)play(!reduce&&el.matches('a[href^="#"]')?'swoosh':'click',0,true);});
+
+/* ===== render ===== */
 const render=()=>{
-  const t=T[lang];
-  document.documentElement.lang=lang;
+  const t=T[lang],th=lang==='th',yr=y=>th?y+543:y;
+  root.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t];});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  $('shopList').innerHTML=shop.map(s=>{const x=s[lang];const p=lang==='th'?`<small>${esc(t.from)}</small> ${esc(s.thb)} <small>THB</small>`:`<small>${esc(t.from)}</small> $${esc(s.usd)}`;return `<article class="item rv dn" style="--d:${shop.indexOf(s)*90}ms"><h3>${esc(x.t)}</h3><ul>${x.li.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="price">${p}</div><a class="btn" href="#contact">${esc(t.buy)}</a></article>`}).join('');
-  $('glist').innerHTML=games.map((gm,i)=>`<article class="row rv${i%2?' r':''}" style="--d:${i*80}ms"><div class="ico">${gm.cv}</div><div><span class="role">${gm.role==='owner'?'OWNER':'CONTRIBUTOR'}</span><h3>${esc(gm.n)}</h3><p class="by">${esc(t.by)} ${esc(gm.by)}</p></div><div class="num"><b data-v="${gm.visits}">${(gm.visits/1000).toFixed(1)}K</b><span>${esc(t.visits)}</span></div><div class="acts"><a class="btn" href="${esc(gm.url)}" target="_blank" rel="noopener">${esc(t.play)}</a>${gm.yt?`<a class="btn" href="${esc(gm.yt.v)}" target="_blank" rel="noopener">▶ ${esc(t.watch)}</a><span class="cred">${esc(t.vidBy)} <a href="${esc(gm.yt.cu)}" target="_blank" rel="noopener">${esc(gm.yt.ch)}</a></span>`:''}</div></article>`).join('');
+  swap.textContent=t[view==='about'?'nHome':'nAbout'];
+  const tv=$('tv');tv.dataset.v=total;tv.textContent=N(total);$('tOwnV').textContent=N(own);$('tConV').textContent=N(con);
+  $('shopList').innerHTML=shop.map((s,i)=>{const x=s[lang];const p=th?`<small>${esc(t.from)}</small> ${esc(s.thb)} <small>THB</small>`:`<small>${esc(t.from)}</small> $${esc(s.usd)}`;return `<article class="item rv dn" style="--d:${i*90}ms"><h3>${esc(x.t)}</h3><ul>${x.li.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><div class="price">${p}</div><a class="btn" href="#contact">${esc(t.buy)}</a></article>`}).join('');
+  $('glist').innerHTML=games.map((g,i)=>`<article class="row rv${i%2?' r':''}" style="--d:${i*80}ms"><div class="ico"><img src="${g.img}" alt="${esc(g.n)} icon" loading="lazy"></div><div><span class="role">${g.role==='owner'?'OWNER':'CONTRIBUTOR'}</span><h3>${esc(g.n)}</h3><p class="by">${esc(t.by)} ${esc(g.by)}</p></div><div class="num"><b data-v="${g.visits}">${(g.visits/1000).toFixed(1)}K</b><span>${esc(t.visits)}</span></div><div class="acts"><a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(t.play)}</a><a class="btn" href="${esc(g.yt.v)}" target="_blank" rel="noopener">▶ ${esc(t.watch)}</a><span class="cred">${esc(t.vidBy)} <a href="${esc(g.yt.cu)}" target="_blank" rel="noopener">${esc(g.yt.ch)}</a></span></div></article>`).join('');
   $('ruleList').innerHTML=rules[lang].map(([b,s],i)=>`<div class="rule rv${i%2?' r':''}" style="--d:${i*70}ms"><em>${i+1}</em><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  $('ways').innerHTML=ways.map((w,i)=>`<div class="way rv r" style="--d:${i*90}ms"><span class="lbl">${esc(w.l)}</span><span class="val">${esc(w.v)}</span>${w.copy?`<button type="button" class="btn" data-i="${i}">${esc(t.copy)}</button>`:`<a class="btn" href="${esc(w.href)}" target="_blank" rel="noopener">${esc(t.open)}</a>`}</div>`).join('');
-  watch();
+  const wy=ways.map((w,i)=>`<div class="way rv r" style="--d:${i*90}ms"><span class="lbl">${esc(w.l)}</span><span class="val">${esc(w.v)}</span>${w.copy?`<button type="button" class="btn" data-i="${i}">${esc(t.copy)}</button>`:`<a class="btn" href="${esc(w.href)}" target="_blank" rel="noopener">${esc(t.open)}</a><span class="url">${esc(w.href.replace('https://www.',''))}</span>`}</div>`).join('');
+  $('ways').innerHTML=wy;$('ways2').innerHTML=wy;
+  /* about */
+  $('aP1').textContent=t.aP1.replace('{n}',N(total));
+  $('idl').innerHTML=[[t.idRole,esc(t.idRoleV)],[t.idRb,'Atom (@AForAtoms)'],[t.idGames,esc(t.idGamesV)],[t.idVisits,`<b>${N(total)}</b>`],[t.idNow,'Grand Horizon']].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join('');
+  $('skl').innerHTML=skills.map((s,i)=>`<li style="--r:${[-4,-1,-5,-2][i]}deg;--m:${[0,34,10,46][i]}px"><button type="button" class="skb" aria-pressed="${i===skI}">${esc(s[lang].t)}</button></li>`).join('');
+  $('skd').innerHTML=skills.map((s,i)=>`<div class="skp${i===skI?' on':''}"><h3>${esc(s[lang].t)}</h3><ul>${s[lang].li.map(v=>`<li>${esc(v)}</li>`).join('')}</ul><p class="skt">${esc(t.uses)} ${s.tools.map(k=>esc(tools[k])).join(', ')}</p></div>`).join('');
+  $('tools').innerHTML=tools.map((n,k)=>`<li${skills[skI].tools.includes(k)?' class="lit"':''}>${esc(n)}</li>`).join('');
+  $('cases').innerHTML=cases.map((c,i)=>{const x=c[lang];return `<article class="case rv dn" style="--d:${i*90}ms"><span class="pj">${esc(c.pj)}</span>${c.img?`<img src="${c.img}" alt="${esc(x.alt)}" loading="lazy">`:''}<h3>${esc(x.t)}</h3>${c.flow?`<ol class="flow">${c.flow[lang].map(v=>`<li>${esc(v)}</li>`).join('')}</ol>`:''}<dl><div><dt>${esc(t.cP)}</dt><dd>${esc(x.p)}</dd></div><div><dt>${esc(t.cA)}</dt><dd>${esc(x.a)}</dd></div><div><dt>${esc(t.cR)}</dt><dd>${esc(x.r)}</dd></div></dl>${c.href?`<a class="btn" href="${c.href}">${esc(t.seeClip)}</a>`:''}</article>`}).join('');
+  $('tl').innerHTML=line.map((g,i)=>{const x=g[lang];return `<li class="tli rv${i%2?' r':''}" style="--d:${i*70}ms"><div class="dt">${g.now?`<b class="sm">${esc(t.now)}</b><span>${yr(2026)}</span>`:`<b>${g.made[2]}</b><span>${MON[lang][g.made[1]-1]} ${yr(g.made[0])}</span>`}</div><div class="tc"><div class="tico"><img src="${g.img}" alt="" loading="lazy"></div><div><span class="role">${esc(g.now?t.rDev:g.role==='owner'?t.rOwn:t.rCon)}</span><h3>${esc(g.n)}</h3><p>${esc(x.f)}</p><p class="ln">${esc(t.learned)} ${esc(x.l)}</p></div>${g.visits?`<div class="num"><b data-v="${g.visits}">${(g.visits/1000).toFixed(1)}K</b><span>${esc(t.visits)}</span></div>`:''}</div></li>`}).join('');
+  watch();menus.forEach(m=>m.scan());
 };
 render();
+try{if(self===top)$('pdf').hidden=false;}catch(e){}
+$('pdf').addEventListener('click',()=>print());
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('afo-lang',lang);}catch(err){}render();});
-$('ways').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const t=T[lang];try{await navigator.clipboard.writeText(ways[+b.dataset.i].v);b.textContent=t.copied;}catch(err){b.textContent=t.nocopy;}setTimeout(()=>{b.textContent=t.copy;},1600);});
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.way button[data-i]');if(!b)return;const t=T[lang];try{await navigator.clipboard.writeText(ways[+b.dataset.i].v);b.textContent=t.copied;}catch(err){b.textContent=t.nocopy;}setTimeout(()=>{b.textContent=t.copy;},1600);});
+{const el=target(location.hash);if(el&&abt.contains(el))jump(el,'',false);}
 }
 </script>
 </body>
