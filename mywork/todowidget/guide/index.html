@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิธีใช้ Todo Widget แบบละเอียด</title>
+<meta name="description" content="วิธีใช้ Todo Widget ทีละขั้น: งานส่วนตัว เพลง Locked In จอใหญ่ งาน Group ตั้งค่า โหมด Low RAM และคีย์ลัด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../work.css">
+<style>
+/* A manual: one subject per band, each a short ordered list of what to press. The slashed bands and inks come from work.css. */
+.hero .sub{max-width:44ch}
+.toc{display:flex;flex-wrap:wrap;gap:10px 10px;margin-top:30px}
+.toc a{display:block;padding:6px 14px;background:var(--k);color:var(--w);font:italic 900 16px Kanit,sans-serif;text-decoration:none;transform:skewX(-10deg);transition:background .15s,color .15s}
+.toc a:hover{background:var(--w);color:var(--k)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,5vw,64px);align-items:start;margin-top:34px}
+.two.flip{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.how{counter-reset:h;display:grid;gap:14px;max-width:68ch}
+.how li{counter-increment:h;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}
+.how li::before{content:counter(h);font:italic 900 34px/1 Kanit,sans-serif;color:var(--red)}
+.red .how li::before{color:var(--k)}
+.how b{font-weight:600}
+.facts{display:grid;gap:10px;max-width:60ch}
+.facts li{padding-left:16px;border-left:4px solid var(--red)}
+.red .facts li{border-left-color:var(--k)}
+.h3{font:italic 900 clamp(22px,2.6vw,30px)/1.1 Kanit,sans-serif;text-transform:uppercase;margin:0 0 14px}
+.h3:not(:first-child){margin-top:30px}
+.k{display:inline-block;padding:0 8px;background:var(--w);color:var(--k);font-weight:600;font-size:.9em;transform:skewX(-10deg);white-space:nowrap}
+.wht .k{background:var(--k);color:var(--w)}
+.wide{position:relative;margin-top:40px;transform:rotate(-1.2deg)}
+.wide::before{content:"";position:absolute;inset:-12px -14px -14px -12px;background:var(--w);clip-path:polygon(0 3%,99% 0,100% 96%,2% 100%)}
+.wht .wide::before{background:var(--k)}
+.wide img{position:relative;display:block;width:100%;height:auto}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:34px;max-width:900px}
+.keys li{display:flex;gap:14px;align-items:baseline}
+.keys .k{flex:none;min-width:92px;text-align:center}
+.back{margin-top:40px}
+@media(max-width:860px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="หลัก">
+  <a class="logo" href="/"><b>A</b>foratoms</a>
+  <a class="key home" href="/">Port</a>
+  <a class="key" href="../../">My work</a>
+  <a class="key" href="../">Todo Widget</a>
+  <a class="key cur" href="./" aria-current="page">วิธีใช้</a>
+</nav>
+<main>
+<section class="band red first hero">
+  <div class="wrap">
+    <span class="tagk in-w">Todo Widget</span>
+    <h1 class="big in-l">วิธีใช้</h1>
+    <p class="sub in-w">ทุกปุ่ม ทุกโหมด ทีละขั้น อ่านเฉพาะหัวข้อที่อยากรู้ได้เลย</p>
+    <div class="toc">
+      <a href="#start">เริ่มต้น</a><a href="#tasks">งานส่วนตัว</a><a href="#music">เพลง</a><a href="#lock">Locked In</a><a href="#big">จอใหญ่</a><a href="#group">งาน Group</a><a href="#set">ตั้งค่า</a><a href="#low">Low RAM และอัปเดต</a><a href="#keys">คีย์ลัด</a>
+    </div>
+  </div>
+</section>
+
+<section class="band blk" id="start">
+  <div class="wrap">
+    <h2 class="mid">เริ่มต้น</h2>
+    <div class="two">
+      <ol class="how">
+        <li><span>โหลดไฟล์ <b>TodoWidget-Setup.exe</b> จาก<a href="../">หน้าดาวน์โหลด</a> แล้วดับเบิลคลิก โปรแกรมติดตั้งและเปิดเอง</span></li>
+        <li><span>วิดเจ็ตจะอยู่ข้างจอและอยู่บนสุดเสมอ <b>ลากแถบดำด้านบน</b>เพื่อย้ายที่</span></li>
+        <li><span>ปิดด้วยปุ่ม <span class="k">×</span> ย่อลงแถบงานด้วยปุ่ม <span class="k">–</span> เปิดใหม่ได้จากไอคอนบนหน้าจอหรือเมนู Start</span></li>
+      </ol>
+      <div>
+        <h3 class="h3">ปุ่มบนแถบบน</h3>
+        <ul class="facts">
+          <li><b>ตัวเลข เช่น 3/8</b> งานที่เสร็จแล้ว ต่อ งานทั้งหมด</li>
+          <li><b>GROUP</b> เข้ากลุ่ม ดูสมาชิก ให้สิทธิ์สั่งงาน</li>
+          <li><b>เวลา</b> นาฬิกา จับเวลา นับถอยหลัง และตั้งปลุก</li>
+          <li><b>แว่นขยาย</b> ค้นหางาน</li>
+          <li><b>แถบเลื่อน</b> ตั้งค่า</li>
+          <li><b>ลูกศรขึ้น</b> ให้วิดเจ็ตอยู่บนสุดเสมอ หรือเลิก</li>
+          <li><b>จอสองช่อง</b> จอใหญ่</li>
+          <li><b>แม่กุญแจ</b> Locked In</li>
+          <li><b>ลูกศรหนีบ</b> ย่อเหลือแค่เครื่องเล่นเพลง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wht" id="tasks">
+  <div class="wrap">
+    <h2 class="mid">งานส่วนตัว</h2>
+    <div class="two">
+      <ol class="how">
+        <li><span>กด <span class="k">+ Work ใหม่</span> เพื่อสร้าง Work (เรื่องใหญ่หนึ่งเรื่อง เช่น งานลูกค้าหนึ่งราย)</span></li>
+        <li><span>ใน Work กด <span class="k">+ โปรเจกต์ใหม่</span> แล้วพิมพ์งานในช่อง <b>+ เพิ่มงาน แล้วกด Enter</b></span></li>
+        <li><span>งานเสร็จ กดกล่องสี่เหลี่ยมหน้างาน ติ๊กครบทั้งโปรเจกต์ แถบโปรเจกต์จะขึ้นสีเขียว</span></li>
+        <li><span>คลิกที่ข้อความเพื่อแก้ ชี้ที่งานแล้วกด <span class="k">×</span> เพื่อลบ</span></li>
+        <li><span>กดจุดสามจุดท้ายงาน เพื่อใส่<b>วันกำหนด</b> (วันนี้ พรุ่งนี้ อีก 7 วัน หรือเลือกเอง) <b>ความสำคัญ</b> (ปกติ สำคัญ ด่วน) เวลาเตือน และ<b>งานย่อย</b></span></li>
+      </ol>
+      <ul class="facts">
+        <li>แถบ <b>ถัดไป</b> เหนือรายการ คืองานที่ควรทำก่อน กดเครื่องหมายถูกเพื่อปิดงานนั้นได้เลย</li>
+        <li>ปุ่ม <b>ทั้งหมด</b> และ <b>เลยกำหนด</b> ใช้กรองรายการ</li>
+        <li>ถึงเวลากำหนด โปรแกรมมีเสียงเตือนและข้อความเด้งขึ้น ปิดได้ในตั้งค่า</li>
+        <li>ล่างสุดมีปุ่มซ่อนงานที่เสร็จ และลบงานที่เสร็จ</li>
+        <li>กดลูกศรท้ายชื่อ Work หรือโปรเจกต์ เพื่อพับเก็บ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band blk" id="music">
+  <div class="wrap">
+    <h2 class="mid">เพลง</h2>
+    <div class="two">
+      <ol class="how">
+        <li><span>พิมพ์<b>ชื่อเพลง</b>ในช่องใต้เครื่องเล่น แล้วกด Enter จะได้ผลค้นหาจาก YouTube</span></li>
+        <li><span>กด <span class="k">Play</span> เพื่อฟังเลย หรือ <span class="k">+ Playlist</span> เพื่อเก็บเข้าเพลย์ลิสต์</span></li>
+        <li><span>วางลิงก์ YouTube ในช่องเดียวกันก็ได้ ปุ่ม <span class="k">+</span> ในช่องนั้นใช้เลือกไฟล์เพลงในเครื่อง</span></li>
+        <li><span>คลิกเพลงในรายการเพื่อเล่น กดดาวเพื่อเก็บเป็นเพลงโปรด ลากแถวเพื่อเรียงลำดับ</span></li>
+        <li><span>แท็บเหนือรายการคือเพลย์ลิสต์ กด <span class="k">+</span> เพื่อสร้างใหม่ คลิกขวาที่แท็บหรือเพลงเพื่อดูคำสั่งทั้งหมด</span></li>
+      </ol>
+      <div>
+        <h3 class="h3">ฟังต่อจากเดิม</h3>
+        <ul class="facts">
+          <li>ปิดโปรแกรมแล้วเปิดใหม่ เพลงเดิมรออยู่ที่วินาทีเดิม กดเล่นก็ต่อได้เลย</li>
+          <li>คลิปยาว 10 นาทีขึ้นไป (มิกซ์ พอดแคสต์) จำจุดของตัวเอง กลับมาเปิดเมื่อไหร่ก็ต่อจากที่ค้าง</li>
+          <li>มีปุ่ม <b>เริ่มใหม่</b> ขึ้นมาให้กด ถ้าอยากฟังตั้งแต่ต้น</li>
+        </ul>
+        <h3 class="h3">ปุ่มบนเครื่องเล่น</h3>
+        <ul class="facts">
+          <li>เพลงก่อนหน้า เล่น/หยุด เพลงถัดไป แถบเลื่อนตำแหน่ง</li>
+          <li>สุ่มเพลง วนทั้งคิวหรือวนเพลงเดียว ปิดเสียง ระดับเสียง</li>
+          <li>หมุนล้อเมาส์บนเครื่องเล่นเพื่อปรับเสียง ปุ่มมีเดียบนคีย์บอร์ดใช้ได้</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wht" id="lock">
+  <div class="wrap">
+    <h2 class="mid">Locked In</h2>
+    <div class="two">
+      <ol class="how">
+        <li><span>กดปุ่ม<b>แม่กุญแจ</b>บนแถบบน วิดเจ็ตจะเหลือแถบเพลงเล็ก ๆ ที่มุมขวาล่างของจอ อยู่บนสุดตลอด</span></li>
+        <li><span>วิดีโอของเพลงจาก YouTube ขึ้นอยู่เหนือแถบ กดปุ่ม<b>รูปกล้อง</b>บนแถบเพื่อซ่อนหรือแสดง</span></li>
+        <li><span>ปุ่มบนแถบใช้ได้ครบ: เพลงก่อนหน้า เล่น/หยุด ถัดไป เลื่อนตำแหน่ง สุ่ม วน และเสียง</span></li>
+        <li><span>กดปุ่ม<b>ลูกศรสองทาง</b>บนแถบ เพื่อกลับเป็นวิดเจ็ตเต็ม</span></li>
+      </ol>
+      <figure><img src="../shot-lock.jpg" width="782" height="234" loading="lazy" alt="แถบ Locked In: ชื่อเพลง ปุ่มเล่น แถบเลื่อน และเสียง" style="display:block;width:100%;height:auto"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band blk" id="big">
+  <div class="wrap">
+    <h2 class="mid">จอใหญ่</h2>
+    <p class="sub">กดปุ่มจอสองช่องบนแถบบน วิดเจ็ตเดิมอยู่ด้านซ้าย พื้นที่ทำงานอยู่ด้านขวา</p>
+    <figure class="wide"><img src="../shot-big-flow.jpg" width="1200" height="736" loading="lazy" alt="จอใหญ่ มุมมองผังงาน: Work สีแดงด้านซ้าย การ์ดโปรเจกต์เรียงเป็นคอลัมน์ มีเส้นโยงจาก Work ไปแต่ละการ์ด ด้านบนเป็นแถบสรุป"></figure>
+    <div class="two">
+      <div>
+        <h3 class="h3">ผังงาน</h3>
+        <ul class="facts">
+          <li>Work เป็นป้ายแดง โปรเจกต์เป็นการ์ด งานอยู่ในการ์ด</li>
+          <li><b>ลากงาน</b>ไปวางที่การ์ดอื่นเพื่อย้ายโปรเจกต์ <b>ลากหัวการ์ด</b>ไปวางที่ Work อื่นเพื่อย้าย Work</li>
+          <li>ดับเบิลคลิกชื่อหรือข้อความเพื่อแก้ พิมพ์งานใหม่ในช่องท้ายการ์ด</li>
+          <li>ปุ่ม <b>เรียงแผ่ข้าง / เรียงลงล่าง</b> สลับการจัดการ์ด</li>
+        </ul>
+        <h3 class="h3">แผนที่สาย</h3>
+        <ul class="facts">
+          <li>โปรเจกต์ที่มีงานเป็นหนึ่งสาย งานแต่ละข้อเป็นหนึ่งสถานี</li>
+          <li>รถจอดที่งานถัดไป <b>คลิกสถานี</b>เพื่อติ๊กงาน รถจะวิ่งไปสถานีต่อไป</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">Notepad</h3>
+        <ol class="how">
+          <li><span>รายการทั้งหมดขึ้นเป็นข้อความ <span class="k"># Work</span> <span class="k">## โปรเจกต์</span> <span class="k">- [ ] งาน</span> <span class="k">- [x] เสร็จ</span></span></li>
+          <li><span>พิมพ์ แก้ หรือวางข้อความได้อิสระ บรรทัดที่ขึ้นต้นด้วย - คืองาน ลงท้ายด้วย ✅ นับว่าเสร็จ</span></li>
+          <li><span>กด <span class="k">บันทึกเป็นงาน</span> หรือ Ctrl+S งานที่ลบออกจากข้อความจะถูกลบจากรายการด้วย กด <b>เลิกทำ</b> ได้</span></li>
+        </ol>
+        <h3 class="h3">แถบบนของจอใหญ่</h3>
+        <ul class="facts">
+          <li>ตัวเลขสรุป: เสร็จกี่เปอร์เซ็นต์ เหลือกี่งาน เสร็จวันนี้ เลยกำหนด และงานถัดไป</li>
+          <li>ซูมด้วยล้อเมาส์หรือปุ่ม − + ลากพื้นหลังเพื่อเลื่อน ปุ่ม <b>พอดีจอ</b> ให้เห็นทั้งหมด</li>
+          <li>ปุ่ม ↶ ↷ คือเลิกทำและทำซ้ำ ปุ่ม <b>+ Work</b> มีแม่แบบให้เลือก ปุ่ม <b>ย่อกลับ</b> กลับเป็นวิดเจ็ต</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wht" id="group">
+  <div class="wrap">
+    <h2 class="mid">งาน Group</h2>
+    <div class="two">
+      <div>
+        <h3 class="h3">หัวหน้ากลุ่ม (Head)</h3>
+        <ol class="how">
+          <li><span>กด <span class="k">GROUP</span> ใส่ชื่อของคุณ ตั้งชื่อ Group และรหัสผ่านอย่างน้อย 6 ตัว แล้วกด <b>สร้าง Group ใหม่ (เป็น Head)</b></span></li>
+          <li><span>บอกชื่อ Group กับรหัสผ่านให้เพื่อน</span></li>
+          <li><span>กดปุ่ม <span class="k">งาน Group</span> เหนือรายการ พิมพ์งานในช่อง <b>+ สั่งงาน แล้วกด Enter</b> เลือกว่าถึงใคร หรือถึงทุกคน</span></li>
+          <li><span>กด <b>+ โน้ต / ไฟล์</b> เพื่อแนบรายละเอียด รูป คลิป ไฟล์ หรือลิงก์ไปกับงาน</span></li>
+          <li><span>เปิดรายชื่อสมาชิกจากปุ่ม GROUP เพื่อให้สิทธิ์สั่งงานกับคนที่ไว้ใจ</span></li>
+          <li><span>สมาชิกกดส่งผิด กดกล่องติ๊กของงานนั้นเพื่อติ๊กออก เขาจะส่งใหม่ได้</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="h3">สมาชิก</h3>
+        <ol class="how">
+          <li><span>กด <span class="k">GROUP</span> ใส่ชื่อของคุณ ชื่อ Group และรหัสผ่านที่หัวหน้าบอก แล้วกด <b>เข้า Group</b></span></li>
+          <li><span>กดปุ่ม <span class="k">งาน Group</span> เหนือรายการ งานของคุณอยู่ใต้หัวข้อ งานของฉัน มีเสียงเตือนเมื่อมีงานใหม่</span></li>
+          <li><span>คลิกงานเพื่อดูโน้ตและไฟล์ที่แนบมา แนบงานของคุณกลับไปได้</span></li>
+          <li><span>ทำเสร็จ กด <b>ส่งงาน (ติ๊กได้ครั้งเดียว)</b> ทุกคนในกลุ่มเห็นทันที</span></li>
+        </ol>
+        <ul class="facts" style="margin-top:22px">
+          <li>ไฟล์แนบส่งตรงระหว่างเครื่องของสมาชิก เปิดไฟล์ได้เมื่อเจ้าของไฟล์หรือคนที่มีไฟล์นั้นเปิดโปรแกรมอยู่</li>
+          <li>ปุ่ม <b>งานส่วนตัว</b> พากลับไปรายการของตัวเอง สองฝั่งไม่ปนกัน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band blk" id="set">
+  <div class="wrap">
+    <h2 class="mid">ตั้งค่า</h2>
+    <p class="sub">กดปุ่มแถบเลื่อนบนแถบบน</p>
+    <div class="two">
+      <div>
+        <h3 class="h3">ตัวละครให้กำลังใจ</h3>
+        <ol class="how">
+          <li><span><b>มาสคอตให้กำลังใจ</b> เปิดหรือปิด และเลือกว่าจะโผล่มาทุก 20 วินาที 1 นาที หรือ 5 นาที</span></li>
+          <li><span><b>รูปมาสคอต</b> กด <span class="k">ใส่รูปเอง (PNG / GIF)…</span> แล้วเลือกไฟล์รูป ไม่เกิน 8 MB รูป GIF ขยับได้</span></li>
+          <li><span>กด <span class="k">ตัวเดิม</span> เมื่ออยากกลับไปใช้ตัวละครเดิม</span></li>
+        </ol>
+      </div>
+      <ul class="facts">
+        <li><b>ธีมสี</b> แดงจัด หมึกดำ น้ำเงินไฟฟ้า ม่วงราตรี ส้มอำพัน</li>
+        <li><b>ขนาดวิดเจ็ต</b> เล็ก ปกติ ใหญ่</li>
+        <li><b>แถวเพลงที่แสดง</b> 5, 8 หรือ 12 แถว</li>
+        <li><b>ปุ่มมีเดียบนคีย์บอร์ด</b> ให้คุมเพลงของวิดเจ็ต หรือไม่ใช้</li>
+        <li><b>เปิดพร้อม Windows</b> ให้โปรแกรมเปิดเองตอนเปิดเครื่อง</li>
+        <li><b>สำรองข้อมูล</b> เก็บสำเนางานทั้งหมดไว้ในโฟลเดอร์ backups ข้างตัวโปรแกรม</li>
+        <li><b>Sync กับมือถือ</b> ใช้กับแอปมือถือบน Wi-Fi เดียวกัน ใส่ที่อยู่และรหัสตามที่โปรแกรมบอก</li>
+        <li><b>เตือนเมื่องานถึงกำหนด</b> เตือน หรือไม่เตือน</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band wht" id="low">
+  <div class="wrap">
+    <h2 class="mid">Low RAM และอัปเดต</h2>
+    <div class="two">
+      <div>
+        <h3 class="h3">โหมด Low RAM</h3>
+        <ol class="how">
+          <li><span>เปิดที่ ตั้งค่า &gt; <b>โหมด Low RAM</b> &gt; เปิด</span></li>
+          <li><span>โปรแกรมจะตัดอนิเมชันทั้งหมด ไม่แสดงวิดีโอใน Locked In และปิดหน้าเพลงที่หยุดค้างไว้เร็วขึ้นเพื่อคืนแรม</span></li>
+          <li><span>ปิดแล้วเปิดโปรแกรมใหม่หนึ่งรอบ เพื่อให้เบาที่สุด</span></li>
+        </ol>
+        <ul class="facts" style="margin-top:22px">
+          <li>โหมดปกติ: เพลงที่หยุดไว้เกิน 10 นาที โปรแกรมจะปิดหน้าเพลงให้เอง กดเล่นแล้วต่อจากที่เดิม</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">อัปเดต</h3>
+        <ol class="how">
+          <li><span>โปรแกรมเช็กเวอร์ชันใหม่เองตอนเปิดและทุก 6 ชั่วโมง แล้วโหลดมาเก็บไว้</span></li>
+          <li><span>เมื่อขึ้นข้อความ <b>อัปเดตพร้อมแล้ว</b> กด <span class="k">รีสตาร์ต</span> หรือปิดเปิดโปรแกรมครั้งหน้าก็ได้เวอร์ชันใหม่</span></li>
+          <li><span>อยากเช็กเอง: ตั้งค่า &gt; เวอร์ชัน &gt; <span class="k">เช็กอัปเดต</span></span></li>
+        </ol>
+        <ul class="facts" style="margin-top:22px">
+          <li>ใครลงเวอร์ชัน 1.2.0 ไว้ ต้องโหลดตัวติดตั้งมาลงทับหนึ่งครั้ง งานเดิมอยู่ครบ หลังจากนั้นอัปเดตเอง</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="keys">
+  <div class="wrap">
+    <h2 class="mid">คีย์ลัด</h2>
+    <ul class="keys">
+      <li><span class="k">Space</span><span>เล่นหรือหยุดเพลง</span></li>
+      <li><span class="k">Ctrl + F</span><span>ค้นหางาน</span></li>
+      <li><span class="k">คลิกขวา</span><span>ที่เพลงหรือแท็บเพลย์ลิสต์ เพื่อดูคำสั่ง</span></li>
+      <li><span class="k">ล้อเมาส์</span><span>บนเครื่องเล่น ปรับเสียง บนจอใหญ่ ซูม</span></li>
+      <li><span class="k">Ctrl + Z</span><span>เลิกทำ ในจอใหญ่</span></li>
+      <li><span class="k">Ctrl + Y</span><span>ทำซ้ำ ในจอใหญ่</span></li>
+      <li><span class="k">Ctrl + S</span><span>บันทึก Notepad เป็นงาน</span></li>
+      <li><span class="k">ดับเบิลคลิก</span><span>ชื่อหรืองานในผังงาน เพื่อแก้</span></li>
+    </ul>
+    <a class="btn back" href="../">ไปหน้าดาวน์โหลด</a>
+  </div>
+</section>
+</main>
+<footer><span>Aforatoms</span><a href="../">กลับไป Todo Widget</a></footer>
+</body>
+</html>

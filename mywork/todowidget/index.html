@@ -39,7 +39,19 @@
 .lock img{position:relative;display:block;width:100%;height:auto}
 .lock figcaption{position:relative;margin-top:22px;font-weight:600;transform:rotate(2.5deg)}
 .again{margin-top:44px}
-@media(max-width:860px){.hero .wrap,.can,.join{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.hero .cut{order:-1;max-width:300px}}
+.wide{position:relative;margin-top:44px;transform:rotate(-1.2deg)}
+.wide::before{content:"";position:absolute;inset:-12px -14px -14px -12px;background:var(--k);clip-path:polygon(0 3%,99% 0,100% 96%,2% 100%)}
+.wide img{position:relative;display:block;width:100%;height:auto}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(18px,3vw,40px);margin-top:40px}
+.trio h3{font:italic 900 clamp(22px,2.6vw,30px)/1.1 Kanit,sans-serif;text-transform:uppercase}
+.trio p{margin-top:6px}
+.why{grid-template-columns:repeat(2,minmax(0,1fr))}
+.why .step:last-child{grid-column:1/-1;max-width:640px}
+.lang{border:0;background:none;color:inherit;cursor:pointer;outline:2px solid var(--w);outline-offset:-2px}
+.more{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:40px}
+.note{margin-top:30px;padding:12px 18px;border-left:6px solid var(--red);background:rgba(255,255,255,.08);max-width:760px}
+.wht .note{background:rgba(0,0,0,.06)}
+@media(max-width:860px){.trio,.why{grid-template-columns:minmax(0,1fr)}.hero .wrap,.can,.join{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.hero .cut{order:-1;max-width:300px}}
 @media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -49,6 +61,7 @@
   <a class="key home" href="/">Port</a>
   <a class="key" href="../">My work</a>
   <a class="key cur" href="./" aria-current="page">Todo Widget</a>
+  <button class="key lang" id="lang" type="button" aria-label="Switch to English">EN</button>
 </nav>
 <main>
 <section class="band red first hero">
@@ -58,7 +71,8 @@
       <h1 class="big in-l">Todo<br>Widget</h1>
       <p class="say in-w">วิดเจ็ตข้างจอ รวมงานที่ต้องทำ เพลงตอนทำงาน และงานของทั้งทีมไว้ที่เดียว</p><br>
       <a class="btn get" id="get" href="https://github.com/aforatomsgmail-blip/TodoWidget/raw/main/TodoWidget-Setup.exe">ดาวน์โหลดสำหรับ Windows</a>
-      <p class="fine" id="fine">Windows 10 / 11 แบบ 64-bit · 93 MB · ไฟล์ TodoWidget-Setup.exe</p>
+      <p class="fine" id="fine">Windows 10 / 11 แบบ 64-bit · 93 MB · ลงครั้งเดียว ต่อไปโปรแกรมอัปเดตเอง</p>
+      <p class="fine"><a href="guide/">วิธีใช้แบบละเอียด</a></p>
     </div>
     <figure class="cut in-s"><img src="shot-group.jpg" width="448" height="916" alt="หน้าจอ Todo Widget: เครื่องเล่นเพลงด้านบน ปุ่มงานส่วนตัวกับงาน Group และรายการงานของกลุ่มแยกตามคน" fetchpriority="high"></figure>
   </div>
@@ -70,16 +84,44 @@
     <div class="can">
       <div class="feats">
         <div class="feat"><h3>งานส่วนตัว</h3><p>แบ่งเป็น Work กับ Project ใส่วันกำหนด ความสำคัญ งานย่อย มีเสียงเตือนเมื่อถึงเวลา</p></div>
-        <div class="feat"><h3>เพลงตอนทำงาน</h3><p>พิมพ์ชื่อเพลงแล้วเล่นจาก YouTube ได้เลย เก็บเป็นเพลย์ลิสต์ของตัวเองได้</p></div>
+        <div class="feat"><h3>เพลงตอนทำงาน</h3><p>พิมพ์ชื่อเพลงแล้วเล่นจาก YouTube ได้เลย เก็บเป็นเพลย์ลิสต์ ปิดโปรแกรมแล้วเปิดใหม่ก็ฟังต่อจากวินาทีเดิม</p></div>
         <div class="feat"><h3>งาน Group</h3><p>หัวหน้าสั่งงาน แนบรูป ไฟล์ คลิปได้ สมาชิกติ๊กส่ง ทุกคนเห็นทันที</p></div>
-        <div class="feat"><h3>Locked In</h3><p>ย่อเหลือแถบเพลงเล็ก ๆ มุมจอ อยู่บนสุดตลอด ไม่บังงาน</p></div>
+        <div class="feat"><h3>Locked In</h3><p>ย่อเหลือแถบเพลงเล็ก ๆ มุมจอ พร้อมวิดีโอของเพลง อยู่บนสุดตลอด ไม่บังงาน</p></div>
+        <div class="feat"><h3>แต่งเองได้</h3><p>เปลี่ยนสีธีม ภาษาไทยหรือ English ใส่รูป PNG หรือ GIF ของตัวเองแทนตัวละครให้กำลังใจ มีวิธีใช้อยู่ในโปรแกรม</p></div>
+        <div class="feat"><h3>โหมด Low RAM</h3><p>เครื่องแรมน้อยเปิดโหมดนี้ได้ ตัดอนิเมชันและคืนแรมจากหน้าเพลงเร็วขึ้น</p></div>
       </div>
       <figure class="cut"><img src="shot-task.jpg" width="448" height="570" loading="lazy" alt="งาน Group ที่เปิดดูรายละเอียด: โน้ตงาน รูป คลิป และลิงก์ที่แนบมา"></figure>
     </div>
   </div>
 </section>
 
-<section class="band wht" id="install">
+<section class="band wht" id="big">
+  <div class="wrap">
+    <h2 class="mid">จอใหญ่</h2>
+    <p class="sub">กดปุ่มเดียว วิดเจ็ตกลายเป็นโต๊ะวางแผนเต็มจอ</p>
+    <figure class="wide"><img src="shot-big-map.jpg" width="1200" height="736" loading="lazy" alt="จอใหญ่ของ Todo Widget: ด้านซ้ายเป็นวิดเจ็ตเดิม ด้านขวาเป็นแผนที่สาย แต่ละโปรเจกต์เป็นเส้นสี งานแต่ละข้อเป็นสถานี มีรถจอดที่งานถัดไป"></figure>
+    <div class="trio">
+      <div><h3>ผังงาน</h3><p>เห็นทุก Work และโปรเจกต์เป็นการ์ด ลากงานข้ามการ์ดได้ ดับเบิลคลิกเพื่อแก้ชื่อ</p></div>
+      <div><h3>แผนที่สาย</h3><p>โปรเจกต์เป็นสาย งานเป็นสถานี ติ๊กงานแล้วรถวิ่งไปสถานีถัดไป</p></div>
+      <div><h3>Notepad</h3><p>พิมพ์ทั้งรายการเป็นข้อความ กดบันทึกแล้วกลายเป็นงาน กดเลิกทำได้</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="why">
+  <div class="wrap">
+    <h2 class="mid">ดีกว่าสั่งงานในแชต 5 ข้อ</h2>
+    <ol class="steps why">
+      <li class="step"><b>งานไม่จมหาย</b><span>ในแชต คำสั่งงานไหลขึ้นไปกับข้อความอื่น ที่นี่งานทุกข้อเป็นแถวของตัวเอง มีชื่อคนรับ อยู่ตรงนั้นจนกว่าจะส่ง</span></li>
+      <li class="step"><b>รู้ทันทีว่าใครส่งแล้ว</b><span>สมาชิกติ๊กส่ง ทุกเครื่องในกลุ่มเห็นพร้อมกัน มีเสียงเตือน ไม่ต้องพิมพ์ถามว่าเสร็จหรือยัง</span></li>
+      <li class="step"><b>หัวหน้าคุมได้จริง</b><span>หัวหน้าเป็นคนสั่งงาน และเลือกได้ว่าจะให้ใครสั่งได้อีก สมาชิกติ๊กส่งได้ครั้งเดียว ลบงานเองไม่ได้ ถ้ากดพลาด หัวหน้าติ๊กออกให้</span></li>
+      <li class="step"><b>ไฟล์อยู่กับงาน</b><span>รูป คลิป ไฟล์ และโน้ต แนบไว้ในงานข้อนั้นเลย เปิดงานก็เจอ ไม่ต้องเลื่อนหาในแชต</span></li>
+      <li class="step"><b>อยู่ข้างจอตลอด</b><span>วิดเจ็ตอยู่บนสุดของจอ งานของกลุ่ม งานของตัวเอง และเพลง อยู่ที่เดียว ไม่ต้องสลับแอปไปมา</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band blk" id="install">
   <div class="wrap">
     <h2 class="mid">ติดตั้ง</h2>
     <ol class="steps">
@@ -87,10 +129,13 @@
       <li class="step"><b>เปิดไฟล์</b><span>ดับเบิลคลิกไฟล์ที่โหลดมา โปรแกรมจะติดตั้งและเปิดให้เอง</span></li>
       <li class="step"><b>ถ้าขึ้นกล่องสีฟ้า</b><span>Windows จะเตือนว่า “protected your PC” เพราะโปรแกรมไม่ได้ซื้อใบรับรองผู้พัฒนา กด More info แล้วกด Run anyway</span></li>
     </ol>
+    <p class="note">ถ้าขึ้นว่า Smart App Control blocked: Windows 11 เครื่องนั้นเปิดตัวกันที่ไม่ยอมให้โปรแกรมที่ยังไม่มีใบรับรองทำงาน และไม่มีปุ่มให้ข้าม ต้องปิด Smart App Control ก่อน (Windows Security &gt; App &amp; browser control) ถึงจะติดตั้งได้</p>
+    <p class="note">ลงเวอร์ชัน 1.2.0 ไว้แล้ว: โหลดตัวติดตั้งนี้มาลงทับอีกครั้งเดียว งานและเพลงเดิมอยู่ครบ จากนั้นโปรแกรมจะอัปเดตเอง</p>
+    <div class="more"><a class="btn inv" href="guide/">วิธีใช้แบบละเอียด</a></div>
   </div>
 </section>
 
-<section class="band red" id="group">
+<section class="band wht" id="group">
   <div class="wrap join">
     <div>
       <h2 class="mid">เข้า Group</h2>
@@ -107,6 +152,32 @@
 </main>
 <footer><span>Aforatoms</span><a href="../">กลับไป My work</a></footer>
 <script>
+// TH / EN: the page is written in Thai; the button swaps every piece of text for its English and back.
+// The pieces are matched by their order on the page, so EN and ALT below follow the page from top to bottom.
+(function () {
+  var EN = ["Windows program", "A widget at the side of your screen: your to-dos, music while you work, and your team's work in one place", "Download for Windows", "Windows 10 / 11, 64-bit · 93 MB · install once, then it updates itself", "Detailed guide (Thai)", "What it does", "My tasks", "Split work into Work and Projects. Add due dates, priority and sub-tasks, with a sound when something is due", "Music while you work", "Type a song name and it plays from YouTube. Keep playlists. Close the program, open it again, and it continues from the same second", "Group work", "The head assigns work with pictures, files and clips attached. Members tick to send, and everyone sees it at once", "Shrinks to a small player strip in the corner with the song's video, always on top and out of your way", "Make it yours", "Change the color theme, switch between Thai and English, and use your own PNG or GIF as the cheering mascot. A guide is built into the program", "Low RAM mode", "On a computer with little memory, turn this on: no animation, and the music page gives memory back sooner", "Big screen", "One button turns the widget into a full planning desk", "Board", "See every Work and project as cards. Drag tasks between cards, double-click to rename", "Route map", "A project is a line and a task is a stop. Tick a task and the train moves to the next stop", "Type the whole list as text, save, and it becomes tasks. You can undo", "5 ways it beats assigning work in chat", "Work does not sink", "In a chat, an assignment scrolls away with other messages. Here every task is its own row with the person's name on it, and it stays until it is sent", "You know at once who has sent", "A member ticks to send and every computer in the group sees it together, with a sound. No more asking whether it is done", "The head is really in control", "The head assigns the work and chooses who else may assign. A member can tick once and cannot delete a task. If someone ticks by mistake, the head unticks it", "Files stay with the task", "Pictures, clips, files and notes are attached to that task. Open the task and they are there. No scrolling back through the chat", "Always at the side of your screen", "The widget stays on top. Group work, your own tasks and music are in one place, with no switching between apps", "Install", "Download", "Press the download button above to get TodoWidget-Setup.exe", "Open the file", "Double-click the downloaded file. The program installs and opens by itself", "If a blue box appears", "Windows warns “protected your PC” because the program has no paid developer certificate. Press More info, then Run anyway", "If it says Smart App Control blocked: that Windows 11 PC has a guard that refuses programs without a certificate, and there is no button to skip it. Smart App Control has to be turned off first (Windows Security > App & browser control) before it can install", "Already on version 1.2.0: download this installer and install over it once. Your tasks and music stay. After that the program updates itself", "Join a Group", "Press the Group button", "It is on the top bar of the program", "Enter the name and password", "Your name, the Group name and the password the head gave you, then press Join Group", "See the group's work", "Press Group work above the list. You can tick to send once", "Locked In mode while working", "Back to My work"];
+  var ALT = ["Todo Widget screen: the music player on top, the My tasks and Group work buttons, and the group's work listed by person", "A Group task opened for details: the note, pictures, a clip and a link attached", "Todo Widget's big screen: the widget on the left, the route map on the right, each project a colored line, each task a stop, a train waiting at the next task", "Locked In mode: a small player strip with the song name, play button, seek bar and volume"];
+  var TH = /[\u0E00-\u0E7F]/, parts = [], seen = {}, count = 0, n, it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), btn = document.getElementById('lang');
+  while ((n = it.nextNode())) {
+    var p = n.parentElement, key = n.nodeValue.trim();
+    if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName) || !TH.test(key)) continue;
+    if (seen[key] == null) seen[key] = count++;
+    if (EN[seen[key]] != null) parts.push([n, n.nodeValue, n.nodeValue.replace(key, EN[seen[key]])]);
+  }
+  var imgs = [].slice.call(document.querySelectorAll('main img')).map(function (im, i) { return [im, im.alt, ALT[i] || im.alt]; });
+  function show(en) {
+    parts.forEach(function (x) { x[0].nodeValue = en ? x[2] : x[1]; });
+    imgs.forEach(function (x) { x[0].alt = en ? x[2] : x[1]; });
+    document.documentElement.lang = en ? 'en' : 'th';
+    btn.textContent = en ? 'ไทย' : 'EN'; btn.setAttribute('aria-label', en ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English');
+    try { localStorage.setItem('tw-lang', en ? 'en' : 'th'); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('tw-lang'); } catch (e) {}
+  btn.onclick = function () { show(document.documentElement.lang !== 'en'); };
+  if (saved === 'en') show(true);
+})();
+</script>
+<script>
 // The buttons point at the installer kept in the repo. If GitHub has built a newer release, use that one and show its size and date.
 fetch('https://api.github.com/repos/aforatomsgmail-blip/TodoWidget/releases/latest').then(function (r) {
   return r.ok ? r.json() : null;
@@ -114,7 +185,7 @@ fetch('https://api.github.com/repos/aforatomsgmail-blip/TodoWidget/releases/late
   var file = rel && (rel.assets || []).filter(function (a) { return a.name === 'TodoWidget-Setup.exe'; })[0];
   if (!file) return;
   var day = new Date(rel.published_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
-  document.getElementById('fine').textContent = 'Windows 10 / 11 แบบ 64-bit · ' + Math.round(file.size / 1048576) + ' MB · อัปเดต ' + day;
+  document.getElementById('fine').textContent = 'Windows 10 / 11 แบบ 64-bit · ' + Math.round(file.size / 1048576) + ' MB · อัปเดต ' + day + ' · ต่อไปโปรแกรมอัปเดตเอง';
   document.getElementById('get').href = document.getElementById('get2').href = file.browser_download_url;
 }).catch(function () {});
 </script>
