@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My work: Aforatoms</title>
+<meta name="description" content="ของที่ Aforatoms ทำเองนอกจากเกม: โปรแกรมและเครื่องมือ กด Try เพื่อดูและดาวน์โหลดไปลองใช้">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="work.css">
+<style>
+.top{padding-top:clamp(30px,5vw,64px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(20px,5vw,60px);align-items:end}
+.tally{text-align:right;transform:rotate(-2deg)}
+.tally b{position:relative;display:inline-block;font:italic 900 clamp(64px,11vw,150px)/.86 Kanit,sans-serif;letter-spacing:-.03em}
+.tally b::before{content:"";position:absolute;left:-12px;right:-16px;bottom:4%;height:34%;background:var(--k);transform:skewX(-14deg);z-index:-1}
+.tally span{display:inline-block;margin-top:10px;padding:3px 14px;background:var(--w);color:var(--k);font-weight:600;transform:skewX(-10deg)}
+.rows{display:grid;gap:34px}
+.row{position:relative;display:grid;grid-template-columns:clamp(150px,24vw,270px) minmax(0,1fr) auto;gap:16px clamp(18px,3.4vw,44px);align-items:center;padding:22px clamp(20px,3vw,40px) 22px 24px;background:var(--w);color:var(--k);clip-path:polygon(0 0,100% 0,calc(100% - 30px) 100%,0 100%);transform:rotate(-1deg);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.row:hover{transform:rotate(0) translateX(10px)}
+.row .cut{--tilt:-3deg;margin:6px 10px 10px 8px}
+.row .cut::before{background:var(--k);inset:-9px -10px -11px -8px}
+.row .cut img{aspect-ratio:4/3;object-fit:cover;object-position:50% 9%}
+.row h2{margin-top:10px;font:italic 900 clamp(34px,5.4vw,66px)/.95 Kanit,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.row h2 a{text-decoration:none}
+.row h2 a:hover{color:var(--red)}
+.row p{margin-top:10px;max-width:46ch}
+.has{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px}
+.has li{padding:0 10px;background:var(--red);color:var(--w);font:600 14px/1.75 Kanit,sans-serif;transform:skewX(-10deg)}
+.row .btn{margin-right:16px;min-height:60px;padding:0 36px;font-size:26px;background:var(--red)}
+.row .btn:hover{background:var(--k);color:var(--w)}
+.row a:focus-visible{outline-color:var(--red)}
+.next{margin-top:34px;padding:18px 24px;border:3px dashed rgba(255,255,255,.4);font:italic 900 clamp(20px,3vw,30px)/1.1 Kanit,sans-serif;text-transform:uppercase;color:rgba(255,255,255,.62);transform:rotate(.7deg);margin-left:clamp(0px,5vw,64px)}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}.tally{text-align:left}.row{grid-template-columns:minmax(0,1fr);clip-path:none;padding:20px}.row .cut{max-width:300px}.row .btn{justify-self:start}}
+</style>
+</head>
+<body>
+<nav aria-label="หลัก">
+  <a class="logo" href="/"><b>A</b>foratoms</a>
+  <a class="key home" href="/">Port</a>
+  <a class="key cur" href="./" aria-current="page">My work</a>
+</nav>
+<main>
+<section class="band red first top">
+  <div class="wrap">
+    <div>
+      <h1 class="big in-l">My work</h1>
+      <p class="sub in-w">ของที่ผมทำเอง กด Try แล้วโหลดไปลองใช้ได้เลย</p>
+    </div>
+    <p class="tally in-r"><b id="n">01</b><br><span>ชิ้นที่ลองใช้ได้ตอนนี้</span></p>
+  </div>
+</section>
+<section class="band blk">
+  <div class="wrap">
+    <div class="rows" id="rows">
+      <!-- one <article class="row"> per work; copy this block to add the next one -->
+      <article class="row">
+        <figure class="cut"><img src="todowidget/shot-group.jpg" width="448" height="916" alt="หน้าจอโปรแกรม TodoWidget"></figure>
+        <div>
+          <span class="tagk">โปรแกรม Windows</span>
+          <h2><a href="todowidget/">Todo Widget</a></h2>
+          <p>วิดเจ็ตเล็ก ๆ ข้างจอ รวมงานที่ต้องทำ เพลงที่ฟังตอนทำงาน และงานของทั้งทีมไว้ที่เดียว</p>
+          <ul class="has" aria-label="มีอะไรบ้าง"><li>To-do</li><li>เพลงจาก YouTube</li><li>งาน Group</li><li>Locked In</li></ul>
+        </div>
+        <a class="btn" href="todowidget/" aria-label="Try Todo Widget: ไปหน้าดาวน์โหลด">Try</a>
+      </article>
+    </div>
+    <p class="next">ชิ้นต่อไป กำลังทำอยู่</p>
+  </div>
+</section>
+</main>
+<footer><span>Aforatoms</span><a href="/">กลับหน้า Port</a></footer>
+<script>
+// the big number counts the rows, so adding a work updates it
+document.getElementById('n').textContent = ('0' + document.querySelectorAll('#rows .row').length).slice(-2);
+</script>
+</body>
+</html>

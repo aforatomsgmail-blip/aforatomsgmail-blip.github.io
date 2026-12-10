@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todo Widget: ดาวน์โหลดสำหรับ Windows</title>
+<meta name="description" content="Todo Widget วิดเจ็ตข้างจอบน Windows: งานที่ต้องทำ เครื่องเล่นเพลง และงาน Group ที่ทั้งทีมเห็นพร้อมกัน ดาวน์โหลดตัวติดตั้งได้ที่นี่">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../work.css">
+<style>
+.hero{padding-top:clamp(28px,4vw,56px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,5vw,64px);align-items:center}
+.hero .big{margin-top:14px}
+.say{display:inline-block;margin:22px 0 30px;padding:8px 18px;background:var(--w);color:var(--k);font-weight:600;font-size:clamp(16px,1.9vw,20px);line-height:1.45;max-width:36ch;transform:skewX(-10deg) rotate(-1.5deg)}
+.get{min-height:66px;padding:0 34px;font-size:clamp(20px,2.6vw,28px)}
+.fine{margin-top:16px;font-size:15px}
+.hero .cut{max-width:360px;margin:10px auto 0;--tilt:3deg}
+.can{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:40px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(20px,4vw,48px)}
+.feat{position:relative;padding-bottom:16px}
+.feat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--hot),var(--red) 40%,var(--deep))}
+.feat:nth-child(odd){transform:rotate(-1deg)}
+.feat:nth-child(even){transform:rotate(.8deg)}
+.feat h3{font:italic 900 clamp(22px,2.6vw,30px)/1.1 Kanit,sans-serif;text-transform:uppercase}
+.feat p{margin-top:8px;color:#d6d6d6}
+.can .cut{max-width:330px;margin-inline:auto;--tilt:-3deg}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(18px,3vw,40px);margin-top:44px;counter-reset:s}
+.step{counter-increment:s;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start}
+.step::before{content:counter(s);grid-row:span 2;font:italic 900 clamp(64px,8vw,96px)/.8 Kanit,sans-serif;color:var(--red)}
+.red .step::before{color:var(--k)}
+.step b{font:italic 900 22px/1.15 Kanit,sans-serif;text-transform:uppercase}
+.step span{margin-top:6px}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:clamp(24px,5vw,60px);align-items:center}
+.join .steps{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:34px}
+.lock{position:relative;transform:rotate(-2.5deg)}
+.lock::before{content:"";position:absolute;inset:-12px -14px;background:var(--k);clip-path:polygon(0 6%,98% 0,100% 92%,3% 100%)}
+.lock img{position:relative;display:block;width:100%;height:auto}
+.lock figcaption{position:relative;margin-top:22px;font-weight:600;transform:rotate(2.5deg)}
+.again{margin-top:44px}
+@media(max-width:860px){.hero .wrap,.can,.join{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.hero .cut{order:-1;max-width:300px}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="หลัก">
+  <a class="logo" href="/"><b>A</b>foratoms</a>
+  <a class="key home" href="/">Port</a>
+  <a class="key" href="../">My work</a>
+  <a class="key cur" href="./" aria-current="page">Todo Widget</a>
+</nav>
+<main>
+<section class="band red first hero">
+  <div class="wrap">
+    <div>
+      <span class="tagk in-w">โปรแกรม Windows</span>
+      <h1 class="big in-l">Todo<br>Widget</h1>
+      <p class="say in-w">วิดเจ็ตข้างจอ รวมงานที่ต้องทำ เพลงตอนทำงาน และงานของทั้งทีมไว้ที่เดียว</p><br>
+      <a class="btn get" id="get" href="https://github.com/aforatomsgmail-blip/TodoWidget/releases/latest/download/TodoWidget-Setup.exe">ดาวน์โหลดสำหรับ Windows</a>
+      <p class="fine" id="fine">Windows 10 / 11 แบบ 64-bit · ไฟล์ TodoWidget-Setup.exe</p>
+    </div>
+    <figure class="cut in-s"><img src="shot-group.jpg" width="448" height="916" alt="หน้าจอ Todo Widget: เครื่องเล่นเพลงด้านบน ปุ่มงานส่วนตัวกับงาน Group และรายการงานของกลุ่มแยกตามคน" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="band blk" id="can">
+  <div class="wrap">
+    <h2 class="mid">ทำอะไรได้</h2>
+    <div class="can">
+      <div class="feats">
+        <div class="feat"><h3>งานส่วนตัว</h3><p>แบ่งเป็น Work กับ Project ใส่วันกำหนด ความสำคัญ งานย่อย มีเสียงเตือนเมื่อถึงเวลา</p></div>
+        <div class="feat"><h3>เพลงตอนทำงาน</h3><p>พิมพ์ชื่อเพลงแล้วเล่นจาก YouTube ได้เลย เก็บเป็นเพลย์ลิสต์ของตัวเองได้</p></div>
+        <div class="feat"><h3>งาน Group</h3><p>หัวหน้าสั่งงาน แนบรูป ไฟล์ คลิปได้ สมาชิกติ๊กส่ง ทุกคนเห็นทันที</p></div>
+        <div class="feat"><h3>Locked In</h3><p>ย่อเหลือแถบเพลงเล็ก ๆ มุมจอ อยู่บนสุดตลอด ไม่บังงาน</p></div>
+      </div>
+      <figure class="cut"><img src="shot-task.jpg" width="448" height="570" loading="lazy" alt="งาน Group ที่เปิดดูรายละเอียด: โน้ตงาน รูป คลิป และลิงก์ที่แนบมา"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band wht" id="install">
+  <div class="wrap">
+    <h2 class="mid">ติดตั้ง</h2>
+    <ol class="steps">
+      <li class="step"><b>ดาวน์โหลด</b><span>กดปุ่มดาวน์โหลดด้านบน จะได้ไฟล์ TodoWidget-Setup.exe</span></li>
+      <li class="step"><b>เปิดไฟล์</b><span>ดับเบิลคลิกไฟล์ที่โหลดมา โปรแกรมจะติดตั้งและเปิดให้เอง</span></li>
+      <li class="step"><b>ถ้าขึ้นกล่องสีฟ้า</b><span>Windows จะเตือนว่า “protected your PC” เพราะโปรแกรมไม่ได้ซื้อใบรับรองผู้พัฒนา กด More info แล้วกด Run anyway</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band red" id="group">
+  <div class="wrap join">
+    <div>
+      <h2 class="mid">เข้า Group</h2>
+      <ol class="steps">
+        <li class="step"><b>กดปุ่ม Group</b><span>อยู่บนแถบบนสุดของโปรแกรม</span></li>
+        <li class="step"><b>ใส่ชื่อกับรหัส</b><span>ชื่อของคุณ ชื่อ Group และรหัสผ่าน ตามที่หัวหน้ากลุ่มบอก แล้วกด เข้า Group</span></li>
+        <li class="step"><b>ดูงานของกลุ่ม</b><span>กดปุ่ม งาน Group เหนือรายการ ติ๊กส่งงานได้ครั้งเดียว</span></li>
+      </ol>
+      <a class="btn again" href="https://github.com/aforatomsgmail-blip/TodoWidget/releases/latest/download/TodoWidget-Setup.exe" id="get2">ดาวน์โหลดสำหรับ Windows</a>
+    </div>
+    <figure class="lock"><img src="shot-lock.jpg" width="782" height="234" alt="โหมด Locked In: แถบเพลงเล็ก ๆ มีชื่อเพลง ปุ่มเล่น แถบเลื่อน และเสียง"><figcaption>โหมด Locked In ตอนทำงาน</figcaption></figure>
+  </div>
+</section>
+</main>
+<footer><span>Aforatoms</span><a href="../">กลับไป My work</a></footer>
+<script>
+// Show the size and date of the newest installer under the button. If GitHub cannot be reached the page still works.
+fetch('https://api.github.com/repos/aforatomsgmail-blip/TodoWidget/releases/latest').then(function (r) {
+  if (r.status === 404) document.getElementById('fine').textContent = 'ไฟล์ติดตั้งกำลังสร้างอยู่ ลองกดอีกครั้งในไม่กี่นาที';
+  return r.ok ? r.json() : null;
+}).then(function (rel) {
+  var file = rel && (rel.assets || []).filter(function (a) { return a.name === 'TodoWidget-Setup.exe'; })[0];
+  if (!file) return;
+  var day = new Date(rel.published_at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+  document.getElementById('fine').textContent = 'Windows 10 / 11 แบบ 64-bit · ' + Math.round(file.size / 1048576) + ' MB · อัปเดต ' + day;
+  document.getElementById('get').href = document.getElementById('get2').href = file.browser_download_url;
+}).catch(function () {});
+</script>
+</body>
+</html>

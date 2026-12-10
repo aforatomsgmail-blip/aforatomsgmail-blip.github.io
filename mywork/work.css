@@ -1,0 +1,66 @@
+/* Shared by My work and the pages under it. The same parts as the home page: three inks, Kanit 900 italic,
+   full-width bands that meet on a slash, skewed labels and buttons. The one loud thing on each page is the
+   tilted paper frame around the program's screenshot; everything else stays flat and quiet. */
+:root{color-scheme:dark;--red:#e60022;--hot:#ff3347;--deep:#64000e;--k:#000;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--k);color:var(--w);font:17px/1.6 Kanit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,p,figure{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+.wht a:focus-visible{outline-color:var(--red)}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px 6px;padding:8px max(5vw,16px);background:var(--k);border-bottom:4px solid var(--red);border-image:linear-gradient(90deg,var(--deep),var(--hot) 28%,var(--red) 62%,var(--deep)) 1}
+.logo{margin-right:auto;font:italic 900 24px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:-.01em}
+.logo b{display:inline-block;margin-right:2px;padding:0 8px;background:var(--red);transform:skewX(-10deg) rotate(-3deg)}
+.key{display:block;padding:8px 13px;font:italic 900 16px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap;transform:skewX(-10deg);transition:background .15s,color .15s}
+.key:hover{background:var(--w);color:var(--k)}
+.key.cur{background:var(--red);color:var(--w)}
+@media(max-width:560px){nav{padding-inline:12px}.logo{font-size:19px}.key{padding:7px 9px;font-size:14px}.key.home{display:none}}
+@media(max-width:400px){.key.cur{display:none}}
+/* bands: each is a plain box plus a small triangle laid over the band above, so they meet on a slash */
+.band{position:relative;isolation:isolate;overflow-x:clip;padding:clamp(40px,6vw,84px) max(5vw,16px) calc(3vw + clamp(40px,6vw,84px))}
+.band::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:3vw;background:inherit;clip-path:polygon(0 0,100% 100%,0 100%)}
+.band.first::before{display:none}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.red{background:var(--red)}
+.red::after{background:radial-gradient(ellipse 72% 96% at 100% 100%,rgba(100,0,14,.92),rgba(100,0,14,0)),radial-gradient(ellipse 46% 44% at 22% 52%,rgba(255,51,71,.85),rgba(255,51,71,0))}
+.blk{background:var(--k)}
+.blk::after{background:radial-gradient(ellipse 58% 82% at 90% 48%,rgba(230,0,34,.34),rgba(230,0,34,0)),radial-gradient(ellipse 40% 60% at 0 100%,rgba(230,0,34,.2),rgba(230,0,34,0))}
+.wht{background:var(--w);color:var(--k)}
+.wht::after{background:radial-gradient(ellipse 62% 94% at 0 100%,rgba(230,0,34,.2),rgba(230,0,34,0))}
+.wrap{position:relative;max-width:1180px;margin-inline:auto}
+.big{font:italic 900 clamp(52px,10.5vw,136px)/.9 Kanit,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.mid{font:italic 900 clamp(38px,6vw,76px)/.95 Kanit,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.sub{display:inline-block;margin-top:16px;padding:6px 16px;background:var(--k);color:var(--w);font-weight:600;transform:skewX(-10deg) rotate(-1.5deg)}
+.blk .sub{background:var(--w);color:var(--k)}
+.tagk{display:inline-block;padding:1px 11px;background:var(--k);color:var(--w);font:italic 900 14px/1.6 Kanit,sans-serif;transform:skewX(-10deg)}
+.red .tagk{background:var(--w);color:var(--k)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--k);color:var(--w);font:italic 900 21px Kanit,sans-serif;text-transform:uppercase;text-decoration:none;transform:skewX(-10deg);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 66%);translate:-110% 0;pointer-events:none}
+.btn:hover::after{translate:110% 0;transition:translate .5s ease-out}
+.btn:hover{background:var(--w);color:var(--k);transform:skewX(-10deg) translateX(6px)}
+.btn:active{scale:.95}
+.btn.inv{background:var(--red)}
+.wht .btn:hover,.btn.inv:hover{background:var(--red);color:var(--w)}
+.blk .btn.inv:hover{background:var(--w);color:var(--k)}
+/* the screenshot in its paper frame */
+.cut{position:relative;transform:rotate(var(--tilt,3deg))}
+.cut::before{content:"";position:absolute;inset:-14px -16px -18px -12px;background:var(--w);clip-path:polygon(4% 0,97% 2%,100% 52%,95% 100%,40% 97%,2% 100%,0 44%)}
+.wht .cut::before{background:var(--k)}
+.cut img{position:relative;display:block;width:100%;height:auto;clip-path:polygon(2% 1%,97% 0,100% 50%,96% 99%,42% 100%,0 98%,1% 46%)}
+footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:18px max(5vw,16px) 26px;background:var(--k);font:italic 900 14px Kanit,sans-serif;text-transform:uppercase;border-top:4px solid var(--red);border-image:linear-gradient(90deg,var(--deep),var(--hot) 28%,var(--red) 62%,var(--deep)) 1}
+footer a{text-decoration:none}
+footer a:hover{color:var(--hot)}
+/* one entrance when the page opens; nothing loops */
+@media (prefers-reduced-motion:no-preference){
+  .in-l{animation:inl .7s cubic-bezier(.16,1.2,.3,1) both}
+  .in-r{animation:inr .7s cubic-bezier(.16,1.2,.3,1) .12s both}
+  .in-w{animation:inw .5s cubic-bezier(.7,0,.2,1) .35s both}
+  .in-s{animation:ins .7s cubic-bezier(.16,1.2,.3,1) .2s both}
+  @keyframes inl{from{opacity:0;translate:-70px 0}}
+  @keyframes inr{from{opacity:0;translate:70px 0}}
+  @keyframes inw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes ins{from{opacity:0;scale:1.35}}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
