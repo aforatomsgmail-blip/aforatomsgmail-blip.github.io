@@ -57,8 +57,8 @@
       <span class="tagk in-w">โปรแกรม Windows</span>
       <h1 class="big in-l">Todo<br>Widget</h1>
       <p class="say in-w">วิดเจ็ตข้างจอ รวมงานที่ต้องทำ เพลงตอนทำงาน และงานของทั้งทีมไว้ที่เดียว</p><br>
-      <a class="btn get" id="get" href="https://github.com/aforatomsgmail-blip/TodoWidget/releases/latest/download/TodoWidget-Setup.exe">ดาวน์โหลดสำหรับ Windows</a>
-      <p class="fine" id="fine">Windows 10 / 11 แบบ 64-bit · ไฟล์ TodoWidget-Setup.exe</p>
+      <a class="btn get" id="get" href="https://github.com/aforatomsgmail-blip/TodoWidget/raw/main/TodoWidget-Setup.exe">ดาวน์โหลดสำหรับ Windows</a>
+      <p class="fine" id="fine">Windows 10 / 11 แบบ 64-bit · 93 MB · ไฟล์ TodoWidget-Setup.exe</p>
     </div>
     <figure class="cut in-s"><img src="shot-group.jpg" width="448" height="916" alt="หน้าจอ Todo Widget: เครื่องเล่นเพลงด้านบน ปุ่มงานส่วนตัวกับงาน Group และรายการงานของกลุ่มแยกตามคน" fetchpriority="high"></figure>
   </div>
@@ -99,7 +99,7 @@
         <li class="step"><b>ใส่ชื่อกับรหัส</b><span>ชื่อของคุณ ชื่อ Group และรหัสผ่าน ตามที่หัวหน้ากลุ่มบอก แล้วกด เข้า Group</span></li>
         <li class="step"><b>ดูงานของกลุ่ม</b><span>กดปุ่ม งาน Group เหนือรายการ ติ๊กส่งงานได้ครั้งเดียว</span></li>
       </ol>
-      <a class="btn again" href="https://github.com/aforatomsgmail-blip/TodoWidget/releases/latest/download/TodoWidget-Setup.exe" id="get2">ดาวน์โหลดสำหรับ Windows</a>
+      <a class="btn again" href="https://github.com/aforatomsgmail-blip/TodoWidget/raw/main/TodoWidget-Setup.exe" id="get2">ดาวน์โหลดสำหรับ Windows</a>
     </div>
     <figure class="lock"><img src="shot-lock.jpg" width="782" height="234" alt="โหมด Locked In: แถบเพลงเล็ก ๆ มีชื่อเพลง ปุ่มเล่น แถบเลื่อน และเสียง"><figcaption>โหมด Locked In ตอนทำงาน</figcaption></figure>
   </div>
@@ -107,9 +107,8 @@
 </main>
 <footer><span>Aforatoms</span><a href="../">กลับไป My work</a></footer>
 <script>
-// Show the size and date of the newest installer under the button. If GitHub cannot be reached the page still works.
+// The buttons point at the installer kept in the repo. If GitHub has built a newer release, use that one and show its size and date.
 fetch('https://api.github.com/repos/aforatomsgmail-blip/TodoWidget/releases/latest').then(function (r) {
-  if (r.status === 404) document.getElementById('fine').textContent = 'ไฟล์ติดตั้งกำลังสร้างอยู่ ลองกดอีกครั้งในไม่กี่นาที';
   return r.ok ? r.json() : null;
 }).then(function (rel) {
   var file = rel && (rel.assets || []).filter(function (a) { return a.name === 'TodoWidget-Setup.exe'; })[0];
